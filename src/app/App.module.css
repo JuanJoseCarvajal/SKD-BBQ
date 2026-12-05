@@ -1,0 +1,13 @@
+.main { outline: none; }
+.skip {
+  position: absolute;
+  left: var(--ark-space-3);
+  top: calc(-1 * var(--ark-size-target-min) * 2);
+  z-index: var(--ark-z-tooltip);
+  padding: var(--ark-space-2) var(--ark-space-4);
+  background: var(--ark-color-action-primary-bg);
+  color: var(--ark-color-action-primary-text);
+  border-radius: var(--ark-radius-sm);
+  font-weight: var(--ark-font-weight-semibold);
+}
+.skip:focus { top: var(--ark-space-3); outline: var(--ark-border-width-focus) solid var(--ark-color-focus-ring); outline-offset: var(--ark-border-offset-focus); }
