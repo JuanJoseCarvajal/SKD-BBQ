@@ -4,7 +4,7 @@ import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { FAMILY_IDS, LAYOUT_IDS, STAGE_IDS } from '../../domain/catalog.ts';
 import { INSTAGRAM_URL, ROUTES } from '../../app/routes.ts';
 import { LayoutPlan } from './LayoutPlan.tsx';
-import { BuildSequence } from './BuildSequence.tsx';
+import { BuildStory } from './BuildStory.tsx';
 import { IsoView } from '../../studio/IsoView.tsx';
 import { computeGeometry, createConfiguration } from '../../domain/config.ts';
 
@@ -48,7 +48,7 @@ export function HomePage() {
         </figure>
       </section>
 
-      <BuildSequence />
+      <BuildStory />
 
       <section className={s.section} aria-labelledby="stages-title">
         <header className={s.sectionHead}>

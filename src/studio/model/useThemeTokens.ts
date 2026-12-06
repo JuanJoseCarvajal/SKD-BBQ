@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 
 /**
- * Reads the ArkansDS tokens the 3D view needs from the active theme (brand, color scheme, contrast), so the WebGL
- * drawing follows the same `--ark-` tokens as the rest of the page. Re-reads when the theme attributes change.
+ * Reads the ArkansDS tokens the 3D view needs from the theme of an element, so the WebGL drawing follows the same
+ * `--ark-` tokens as the rest of the page. Re-reads when theme attributes change.
  */
 const COLOR_TOKENS = {
   line: '--ark-color-text-primary',
@@ -21,11 +21,13 @@ const COLOR_TOKENS = {
 export type ThemeColors = Record<keyof typeof COLOR_TOKENS, string>;
 export interface ThemeTokens { colors: ThemeColors; durationMs: number; reducedMotion: boolean }
 
+const THEME_ATTRS = ['data-brand', 'data-color-scheme', 'data-contrast', 'data-density'] as const;
+
 /** three.js colors take no alpha: #rrggbbaa → #rrggbb (the view sets its own opacities). */
 const opaque = (v: string) => (/^#[0-9a-f]{8}$/i.test(v) ? v.slice(0, 7) : /^#[0-9a-f]{4}$/i.test(v) ? v.slice(0, 4) : v);
 
-function read(): ThemeTokens {
-  const css = getComputedStyle(document.documentElement);
+function read(el: Element): ThemeTokens {
+  const css = getComputedStyle(el);
   const colors = Object.fromEntries(
     Object.entries(COLOR_TOKENS).map(([k, v]) => [k, opaque(css.getPropertyValue(v).trim()) || '#808080']),
   ) as ThemeColors;
@@ -35,15 +37,31 @@ function read(): ThemeTokens {
   return { colors, durationMs: Number.isFinite(ms) ? ms : 300, reducedMotion };
 }
 
-export function useThemeTokens(): ThemeTokens {
-  const [tokens, setTokens] = useState(read);
+/**
+ * Gives `ref`'s element the page theme (brand, contrast, density) in a fixed color scheme, the same attributes
+ * ArkansDS `applyTheme` sets on <html>, and returns its tokens. The 3D stage is always drawn on the dark scheme:
+ * a "blueprint at night" surface where glowing nodes and lines read best, in light and dark pages alike.
+ */
+export function useThemeTokens(ref: RefObject<HTMLElement | null>, colorScheme: 'dark' | 'light' = 'dark'): ThemeTokens {
+  const [tokens, setTokens] = useState<ThemeTokens>(() => read(document.documentElement));
   useEffect(() => {
-    const update = () => setTokens(read());
+    const root = document.documentElement;
+    const update = () => {
+      const el = ref.current;
+      if (el) {
+        for (const a of THEME_ATTRS) {
+          const v = a === 'data-color-scheme' ? colorScheme : root.getAttribute(a);
+          if (v) el.setAttribute(a, v);
+        }
+      }
+      setTokens(read(el ?? root));
+    };
+    update();
     const mo = new MutationObserver(update);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-brand', 'data-color-scheme', 'data-contrast', 'data-density', 'class', 'style'] });
-    const queries = ['(prefers-reduced-motion: reduce)', '(prefers-color-scheme: dark)', '(prefers-contrast: more)'].map((q) => window.matchMedia(q));
+    mo.observe(root, { attributes: true, attributeFilter: [...THEME_ATTRS] });
+    const queries = ['(prefers-reduced-motion: reduce)', '(prefers-contrast: more)'].map((q) => window.matchMedia(q));
     queries.forEach((q) => q.addEventListener('change', update));
     return () => { mo.disconnect(); queries.forEach((q) => q.removeEventListener('change', update)); };
-  }, []);
+  }, [ref, colorScheme]);
   return tokens;
 }

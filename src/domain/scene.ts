@@ -79,6 +79,20 @@ export interface SceneDimension {
   module?: number;
 }
 
+/**
+ * Nodes of the line drawing: footprint and structure vertices (deduplicated), one node per module (its hotspot) and
+ * one per utility source. The view draws them as points joined by the scene's lines.
+ */
+export type NodeKind = 'vertex' | 'module' | 'utility';
+export interface SceneNode {
+  id: string;
+  kind: NodeKind;
+  stage: BuildStage;
+  at: Vec3;
+  module?: number;
+  utility?: Utility;
+}
+
 export interface SceneModule {
   index: number;
   type: ModuleType;
@@ -94,6 +108,7 @@ export interface KitchenScene {
   utilities: SceneUtility[];
   dimensions: SceneDimension[];
   modules: SceneModule[];
+  nodes: SceneNode[];
   bounds: { min: Vec3; max: Vec3 };
 }
 
@@ -267,13 +282,29 @@ export function buildScene(c: Configuration, g: Geometry): KitchenScene {
       a: [x, 1, main.rect.y + main.rect.h], b: [x, 1, second.rect.y] });
   }
 
+  // Nodes: box vertices on the floor (footprint) and at counter height (structure), each position once.
+  const nodes: SceneNode[] = [];
+  const seen = new Set<string>();
+  for (const b of boxes.filter((x) => x.kind === 'structure' || x.kind === 'corner')) {
+    for (const y of [0, HC]) {
+      for (const [x, z] of [[b.min[0], b.min[2]], [b.max[0], b.min[2]], [b.max[0], b.max[2]], [b.min[0], b.max[2]]]) {
+        const key = `${x.toFixed(3)}|${y}|${z.toFixed(3)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        nodes.push({ id: `v-${nodes.length}`, kind: 'vertex', stage: y === 0 ? 'footprint' : 'structure', at: [x, y, z] });
+      }
+    }
+  }
+  for (const m of modules) nodes.push({ id: `m-${m.index}`, kind: 'module', stage: 'equipment', at: m.anchor, module: m.index });
+  for (const u of utilities) nodes.push({ id: `u-${u.module}-${u.utility}`, kind: 'utility', stage: 'utilities', at: u.points[0], module: u.module, utility: u.utility });
+
   // Bounds include the dimension lines, so framing keeps their labels in view.
   const pts = [...boxes.flatMap((b) => [b.min, b.max]), ...dimensions.filter((d) => d.kind !== 'module').flatMap((d) => [d.a, d.b])];
   const bounds = {
     min: [0, 1, 2].map((i) => Math.min(...pts.map((p) => p[i]))) as Vec3,
     max: [0, 1, 2].map((i) => Math.max(...pts.map((p) => p[i]))) as Vec3,
   };
-  return { boxes, lines, utilities, dimensions, modules, bounds };
+  return { boxes, lines, utilities, dimensions, modules, nodes, bounds };
 }
 
 // ---------------------------------------------------------------- camera

@@ -3,19 +3,40 @@
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ark-space-3) var(--ark-space-4); }
 .cameraButtons { display: flex; gap: var(--ark-space-1); }
 
+/*
+ * The stage carries data-color-scheme="dark" (set from the page theme by useThemeTokens), so every --ark- token
+ * below resolves to the dark scheme of the active brand: a blueprint-at-night surface for nodes and lines.
+ */
 .viewport {
   position: relative;
   aspect-ratio: 16 / 10;
-  min-height: 280px;
-  max-height: 64vh;
+  min-height: 300px;
+  max-height: 68vh;
   width: 100%;
   overflow: hidden;
   background: var(--ark-color-bg-canvas);
-  border: var(--ark-border-width-default) solid var(--ark-color-border-default);
+  color: var(--ark-color-text-primary);
+  border: var(--ark-border-width-default) solid var(--ark-color-border-strong);
   border-radius: var(--ark-radius-md);
   touch-action: none; /* the canvas owns drag and pinch */
 }
-.viewport canvas { display: block; }
+.canvas { position: absolute; inset: 0; }
+.canvas canvas { display: block; }
+/* HUD frame: corner brackets drawn from the accent token. */
+.hud {
+  position: absolute; inset: var(--ark-space-2); pointer-events: none;
+  --c: var(--ark-color-action-primary-bg);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 18px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 18px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 18px no-repeat;
+  opacity: 0.8;
+}
 .fallback {
   position: absolute; inset: 0; margin: 0;
   display: flex; align-items: center; justify-content: center; text-align: center;
@@ -24,27 +45,99 @@
   font-size: var(--ark-font-size-sm);
 }
 
-/* Dimension and item labels, positioned every frame from the 3D anchors. */
-.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* Elements kept over 3D points: each anchor is a 0×0 box moved to the projected point every frame. */
+.anchors { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; overflow: hidden; }
+.anchor { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; will-change: transform; }
+.anchor[data-visible="true"] > * { pointer-events: auto; }
 .label {
-  position: absolute; left: 0; top: 0;
-  opacity: 0;
+  position: absolute; transform: translate(-50%, -50%);
   padding: 0 var(--ark-space-1);
   border-radius: var(--ark-radius-sm);
   background: var(--ark-color-bg-canvas);
+  border: var(--ark-border-width-default) solid var(--ark-color-border-default);
   color: var(--ark-color-text-primary);
   font-family: var(--ark-font-family-base);
   font-size: var(--ark-font-size-xs);
   font-weight: var(--ark-font-weight-semibold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  will-change: transform;
 }
-.labelAccent { background: var(--ark-color-action-primary-bg); color: var(--ark-color-action-primary-text); }
+.labelAccent { background: var(--ark-color-action-primary-bg); border-color: var(--ark-color-action-primary-bg); color: var(--ark-color-action-primary-text); }
 
-/* Figure number, blueprint style (inspired by drawing-led sequences). */
+/* Item node: a ringed hotspot over the glowing 3D node (24px target, WCAG 2.5.8). */
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 28px; height: 28px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  border: var(--ark-border-width-default) solid var(--ark-color-action-primary-bg);
+  background: var(--ark-color-bg-canvas);
+  color: var(--ark-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: none;
+  transition: transform var(--ark-motion-duration-fast) var(--ark-motion-easing-standard), background var(--ark-motion-duration-fast) var(--ark-motion-easing-standard);
+}
+.anchor[data-visible="true"] > .hotspot { pointer-events: auto; }
+.hotspot:hover { transform: translate(-50%, -50%) scale(1.15); }
+.hotspot:focus-visible { outline: var(--ark-border-width-focus) solid var(--ark-color-focus-ring); outline-offset: var(--ark-border-offset-focus); }
+.hotspotOn { background: var(--ark-color-action-primary-bg); color: var(--ark-color-action-primary-text); }
+.hotspotCode { font-size: 10px; font-weight: var(--ark-font-weight-bold); letter-spacing: 0.02em; }
+
+/* Callout: a leader line from the node to a glass card. */
+.leader {
+  position: absolute; left: 0; top: 0; width: 48px; height: 0;
+  border-top: var(--ark-border-width-default) solid var(--ark-color-action-primary-bg);
+  transform-origin: 0 0; transform: rotate(-40deg);
+}
+.callout {
+  position: absolute; left: 36px; top: -30px; transform: translateY(-100%);
+  width: 232px;
+  display: flex; flex-direction: column; gap: var(--ark-space-1);
+  padding: var(--ark-space-3);
+  border-radius: var(--ark-radius-md);
+  border: var(--ark-border-width-default) solid var(--ark-color-action-primary-bg);
+  background: color-mix(in srgb, var(--ark-color-bg-overlay) 88%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--ark-shadow-overlay);
+}
+.calloutKicker { margin: 0; font-size: var(--ark-font-size-xs); color: var(--ark-color-action-secondary-text); text-transform: uppercase; letter-spacing: 0.08em; font-weight: var(--ark-font-weight-semibold); }
+.calloutTitle { margin: 0; font-weight: var(--ark-font-weight-semibold); }
+.calloutNote { margin: 0; font-size: var(--ark-font-size-xs); color: var(--ark-color-text-secondary); line-height: var(--ark-font-line-height-body); }
+.details { margin: 0; display: grid; gap: 2px; font-size: var(--ark-font-size-sm); }
+.details div { display: flex; justify-content: space-between; gap: var(--ark-space-3); }
+.details dt { color: var(--ark-color-text-secondary); }
+.details dd { margin: 0; font-weight: var(--ark-font-weight-semibold); text-align: end; }
+
+/* Open toward the room in the stage (set per frame from the node's screen position). */
+.anchor[data-side~="below"] > .leader { transform: rotate(40deg); }
+.anchor[data-side~="below"] > .callout { top: 30px; transform: none; }
+.anchor[data-side~="left"] > .leader { transform: scaleX(-1) rotate(-40deg); }
+.anchor[data-side~="left"] > .callout { left: auto; right: 36px; }
+.anchor[data-side~="below"][data-side~="left"] > .leader { transform: scaleX(-1) rotate(40deg); }
+
+/* Render → image: the photo wipes in over the render, like a reveal (no motion under reduced motion). */
+.photo {
+  position: absolute; inset: 0; margin: 0;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path calc(var(--ark-motion-duration-slow) * 4) var(--ark-motion-easing-standard);
+  pointer-events: none;
+}
+.photoOn { clip-path: inset(0 0 0 0); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photoBadge {
+  position: absolute; right: var(--ark-space-4); top: var(--ark-space-4);
+  padding: var(--ark-space-1) var(--ark-space-2);
+  border-radius: var(--ark-radius-sm);
+  background: var(--ark-color-bg-canvas);
+  border: var(--ark-border-width-default) solid var(--ark-color-border-strong);
+  font-size: var(--ark-font-size-xs); font-weight: var(--ark-font-weight-semibold);
+}
+@media (prefers-reduced-motion: reduce) { .photo { transition: none; } }
+
+/* Figure number and build progress, blueprint HUD. */
 .fig {
-  position: absolute; left: var(--ark-space-3); top: var(--ark-space-3); margin: 0;
+  position: absolute; left: var(--ark-space-4); top: var(--ark-space-4); margin: 0;
   padding: var(--ark-space-1) var(--ark-space-2);
   border: var(--ark-border-width-default) solid var(--ark-color-border-strong);
   border-radius: var(--ark-radius-sm);
@@ -53,10 +146,14 @@
   font-weight: var(--ark-font-weight-semibold);
   color: var(--ark-color-text-primary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   pointer-events: none;
 }
 .figNum { color: var(--ark-color-action-secondary-text); font-variant-numeric: tabular-nums; }
+.progress { position: absolute; left: var(--ark-space-4); right: var(--ark-space-4); bottom: var(--ark-space-4); margin: 0; padding: 0; list-style: none; display: flex; gap: var(--ark-space-1); pointer-events: none; }
+.progress li { flex: 1; height: 2px; background: var(--ark-color-border-default); transition: background var(--ark-motion-duration-normal) var(--ark-motion-easing-standard); }
+.progress .progressOn { background: var(--ark-color-action-primary-bg); }
+@media (prefers-reduced-motion: reduce) { .hotspot, .progress li { transition: none; } }
 
 .sequence { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ark-space-3); }
 .stages { overflow-x: auto; max-width: 100%; padding-block: var(--ark-space-1); }
@@ -70,17 +167,4 @@
 .electrical { color: var(--ark-color-text-info); border-top-style: dotted; }
 .water { color: var(--ark-color-text-success); }
 
-.selection { display: grid; gap: var(--ark-space-3); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 768px) { .selection { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.detailsWrap {
-  display: flex; flex-direction: column; gap: var(--ark-space-2);
-  padding: var(--ark-space-3);
-  border-radius: var(--ark-radius-md);
-  border: var(--ark-border-width-default) solid var(--ark-color-border-default);
-  background: var(--ark-color-bg-surface);
-}
-.details { margin: 0; display: grid; gap: var(--ark-space-1); font-size: var(--ark-font-size-sm); }
-.details div { display: flex; justify-content: space-between; gap: var(--ark-space-3); }
-.details dt { color: var(--ark-color-text-secondary); }
-.details dd { margin: 0; font-weight: var(--ark-font-weight-semibold); text-align: end; }
 .note { margin: 0; font-size: var(--ark-font-size-xs); color: var(--ark-color-text-secondary); line-height: var(--ark-font-line-height-body); }

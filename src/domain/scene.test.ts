@@ -98,4 +98,15 @@ describe('3D scene from the configuration', () => {
     const dist = Math.hypot(...pose.position.map((p, i) => p - center[i]));
     expect(dist).toBeGreaterThan(Math.hypot(...[0, 1, 2].map((i) => s.bounds.max[i] - s.bounds.min[i])) / 2);
   });
+
+  it('has one node per vertex position, per module and per utility source', () => {
+    const c = createConfiguration({ family: 'signature' });
+    const s = scene(c);
+    const keys = s.nodes.filter((n) => n.kind === 'vertex').map((n) => n.at.join('|'));
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(s.nodes.filter((n) => n.kind === 'module')).toHaveLength(c.modules.length);
+    expect(s.nodes.filter((n) => n.kind === 'utility')).toHaveLength(s.utilities.length);
+    // L-shaped: back run, side run and one corner share edges, so vertices are fewer than 3 boxes × 8.
+    expect(keys.length).toBeLessThan(24);
+  });
 });

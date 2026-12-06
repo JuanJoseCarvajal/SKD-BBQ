@@ -31,6 +31,9 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-24 | Viewport / media frame pattern for canvases (aspect ratio, overlay labels, figure badge) | 3D model, future photo viewers | `ModelView.module.css` with `--ark-` tokens |
 | DSR-25 | Visualization tokens: line, grid, dimension and utility colors for drawings (today mapped onto text/border/status roles) | 2D plan and 3D model | `useThemeTokens.ts` reads `text.primary`, `border.default`, `text.warning/info/success` |
 | DSR-26 | Slider (still open from DSR-12) for a scrubbed build sequence | 3D build sequence | `ToggleButtonGroup` of six stages |
+| DSR-27 | Hotspot / marker button (round, over media, pressed state, 24px+ target) | Item nodes on the 3D model | Native `<button>` styled with `--ark-` tokens in `ModelView.module.css` |
+| DSR-28 | Callout / annotation pattern (leader line + card anchored to a point) | Item details on the 3D model | Local CSS card on `bg.overlay` with a leader line |
+| DSR-29 | Scoped theme helper (`applyTheme` on a subtree with a fixed color scheme) | Dark blueprint stage inside light pages | `useThemeTokens` copies `<html>` theme attributes onto the stage with `data-color-scheme="dark"` |
 
 Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`; the 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Select`. Available for Phase 2: `Stepper`, `TileGroup`,
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,

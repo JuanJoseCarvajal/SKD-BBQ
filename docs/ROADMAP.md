@@ -86,7 +86,7 @@ warranties and maintenance. Role-based access per the Phase 0 matrix.
 ## Phase 7 — 3D visualization  ← started (this PR: line-to-render build model)
 
 Reference patterns: docs/REFERENCES.md (observed in a browser) and docs/research/3d-build-references.md.
-The SVG axonometric (`IsoView`) stays as the lightweight drawing for the home page and the no-WebGL fallback.
+The SVG axonometric (`IsoView`) stays as the home hero drawing and the no-WebGL fallback.
 
 Done in this increment:
 - `buildScene` (src/domain/scene.ts): deterministic 3D scene from the same configuration as the 2D plan; unit tests
@@ -94,8 +94,14 @@ Done in this increment:
 - React Three Fiber view, lazy loaded (three.js stays out of the main bundle): perspective / top / front, drag,
   zoom and rotate (with button alternatives), dimensions, item highlight, material categories and color family.
 - Build sequence in six figures: footprint → structure → utilities (schematic) → equipment (with door swings) →
-  surfaces → finished. Studio: stage picker and *Play the build*. Home keeps the SVG sequence and links to the Studio in 3D.
+  surfaces → finished. Studio: stage picker and *Play the build*. Home: scroll-driven WebGL story beside a sticky model.
 - Theme-aware: the drawing reads ArkansDS tokens; respects reduced motion.
+- Nodes and lines (owner request 2026-12-06): a dark blueprint stage (brand tokens in the dark scheme) with glowing,
+  pulsing nodes at every vertex, item and utility source; lines that draw themselves on; particles flowing along
+  utility lines; a scan plane while the structure rises; item hotspots (keyboard buttons) with a callout card.
+- Finished render with image-based lighting; then render → image: a wipe reveal to a real SKD project photo
+  (only with verified rights) or a labeled conceptual image (`src/domain/renderImages.ts`, empty until SKD supplies).
+- Home: the WebGL build story (owner's choice, 2026-12-06) with a slow turntable while on screen.
 
 Still open:
 - Licensed manufacturer 3D assets (DCS) mapped to catalog entries; verified heights, cutouts and clearances.
