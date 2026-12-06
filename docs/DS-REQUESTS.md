@@ -26,9 +26,10 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-19 | Responsive `Stepper` (compact "Step 3 of 6" on narrow screens) | Studio on mobile | Stepper wraps onto two lines |
 | DSR-20 | Chip / quick-filter link style | Hero quick start ("What are you planning?") | `Link` standalone in a wrapping list |
 | DSR-21 | Sticky action bar pattern (mobile bottom bar with summary and primary action) | Studio compact estimate | Local CSS (`.estimateBar`) |
-| DSR-23 | Mark `@arkansds/react` as side-effect free (`"sideEffects": ["*.css"]`) or add per-component subpath exports | The homepage bundle carries every DS component (~197 KB gzip) even with the studio lazy-loaded; the barrel is not tree-shaken | Studio route is lazy-loaded; nothing else possible app-side |
+| DSR-24 | Image / Figure component (aspect ratio, `srcset`, caption slot, loading placeholder) | Real project photos on home and future Projects page | Plain `<img>` + `<figcaption>` styled with `--ark-*` tokens |
+| DSR-23 | ✅ Shipped in ArkansDS 626693c: `sideEffects`, lazy Toast queue, per-component subpaths | Home entry chunk went from 196.4 KB to 127.7 KB gzip (−35%) with the studio lazy-loaded | — |
 | DSR-22 | Drafting-grid / blueprint surface and motion tokens for scroll-linked reveals | Home build sequence, hero figure | Local CSS gradients from `--ark-color-border-default`; motion uses `--ark-motion-*` |
 
-Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`. Available for Phase 2: `Stepper`, `TileGroup`,
+Home uses `LinkButton` and `Link` only (Card dropped in the minimal redesign). Available for Phase 2: `Stepper`, `TileGroup`,
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,
 `Popover`, `Tooltip`, `Menu`, `Toast`.

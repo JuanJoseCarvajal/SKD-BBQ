@@ -24,20 +24,28 @@
 .figure {
   margin: 0;
   display: flex; flex-direction: column; gap: var(--ark-space-3);
-  padding: var(--ark-space-5);
-  background: var(--ark-color-bg-surface);
-  border: var(--ark-border-width-default) solid var(--ark-color-border-default);
-  border-radius: var(--ark-radius-md);
-  /* Line drawing on a faint grid, like a drafting sheet. */
+  padding: var(--ark-space-5) 0;
+  /* Line drawing on a faint grid, like a drafting sheet. No frame: the drawing is the content. */
   background-image:
     linear-gradient(var(--ark-color-border-default) 1px, transparent 1px),
     linear-gradient(90deg, var(--ark-color-border-default) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-size: 48px 48px;
   background-position: -1px -1px;
 }
 .fig { margin: 0; font-size: var(--ark-font-size-xs); font-weight: var(--ark-font-weight-semibold); color: var(--ark-color-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; }
-.drawing { min-height: 260px; display: flex; align-items: center; }
-.progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--ark-space-1); }
+.drawing { position: relative; min-height: 260px; display: grid; align-items: center; }
+.layer, .photo { grid-area: 1 / 1; }
+.photo {
+  width: 100%; height: 100%; object-fit: cover;
+  border-radius: var(--ark-radius-sm);
+  opacity: 0;
+}
+.shown { opacity: 1; }
+.hidden { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .layer, .photo { transition: opacity var(--ark-motion-duration-slow) var(--ark-motion-easing-standard); }
+}
+.progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--ark-space-1); }
 .seg { height: 3px; border-radius: var(--ark-radius-full); background: var(--ark-color-border-default); }
 .on { background: var(--ark-color-action-primary-bg); }
 @media (prefers-reduced-motion: no-preference) { .seg { transition: background var(--ark-motion-duration-normal) var(--ark-motion-easing-standard); } }
@@ -58,7 +66,7 @@
 @media (min-width: 1024px) {
   .grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
   .figure { position: sticky; top: calc(var(--ark-size-control-lg) * 2.5); }
-  .step { min-height: 62vh; justify-content: center; }
+  .step { min-height: 48vh; justify-content: center; }
 }
 @media (max-width: 1023.98px) {
   .figure { position: sticky; top: var(--ark-space-2); z-index: 1; }
