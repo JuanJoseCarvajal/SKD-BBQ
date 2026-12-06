@@ -110,7 +110,13 @@ export function changeLayout(c: Configuration, layout: LayoutId): Configuration 
 // ---------------------------------------------------------------- geometry
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export interface PlacedModule { type: ModuleType; run: number; width: number; rect: Rect; /** offset along the run's usable span */ offset: number }
+export interface PlacedModule {
+  type: ModuleType; run: number; width: number; rect: Rect;
+  /** offset along the run's usable span */
+  offset: number;
+  /** Index into `Configuration.modules`, so a view can point back at the selection. */
+  index: number;
+}
 export interface RunGeometry {
   role: RunRole;
   index: number;
@@ -188,7 +194,7 @@ export function computeGeometry(c: Configuration): Geometry {
       const rect = r.horizontal
         ? { x: r.rect.x + cursor, y: r.rect.y, w: width, h: D }
         : { x: r.rect.x, y: r.rect.y + cursor, w: D, h: width };
-      const placed = { type: m.type, run: m.run, width, rect, offset: cursor - startPad };
+      const placed = { type: m.type, run: m.run, width, rect, offset: cursor - startPad, index: m.order };
       cursor += width + gap;
       return placed;
     });

@@ -1,4 +1,5 @@
 import type { Dictionary } from './en.ts';
+import { modelEs } from './model.es.ts';
 import { studioEs } from './studio.es.ts';
 
 /** Spanish (secondary). Same copy rules as `en.ts`. */
@@ -36,6 +37,11 @@ export const es: Dictionary = {
       build: { title: 'Mírala hacerse realidad', body: 'Sigue los hitos de obra, fotos de avance, aprobaciones y documentos; después conserva garantías y guías de cuidado en un solo lugar.' },
     },
     stageLabel: 'Etapa',
+    buildEyebrow: 'Mira cómo toma forma',
+    buildTitle: 'De la primera línea a tu cocina terminada',
+    buildLead: 'Cada diseño del Studio se convierte en un modelo construido con tus propias medidas. Sigue cómo se arma una cocina, desde la huella en el suelo hasta las superficies terminadas.',
+    buildSample: 'Ejemplo: Signature Entertainment Kitchen en L, con tamaños de planificación.',
+    buildCta: 'Construir la mía en 3D',
     layoutsTitle: 'Empieza por una distribución',
     layoutsLead: 'Elige la forma más parecida a tu patio. Puedes cambiarla cuando quieras.',
     layoutCta: 'Empezar con esta distribución',
@@ -66,6 +72,7 @@ export const es: Dictionary = {
     closingBody: 'Empieza a diseñar en línea, o agenda una visita y deja que nuestro equipo mida y te asesore en sitio.',
   },
   studio: studioEs,
+  model: modelEs,
   placeholder: {
     comingSoon: 'Esta sección está en construcción.',
     backHome: 'Volver al inicio',

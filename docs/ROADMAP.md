@@ -83,10 +83,22 @@ order. Needs the rest of §14 and SKD's pricing rules.
 Construction planning, milestones, progress photos, approvals, change orders, documents, payments, final delivery,
 warranties and maintenance. Role-based access per the Phase 0 matrix.
 
-## Phase 7 — 3D visualization
+## Phase 7 — 3D visualization  ← started (this PR: line-to-render build model)
 
-React Three Fiber views (rotate, zoom, top/front/perspective, material switching, equipment swap) driven by the same
-configuration state. Only licensed manufacturer assets or modular geometry. AI lifestyle images labeled *conceptual*.
+Done in this increment (see docs/research/3d-build-references.md):
+- `buildScene` (src/domain/scene.ts): deterministic 3D scene from the same configuration as the 2D plan; unit tests
+  tie it to quantities and dimensions.
+- React Three Fiber view, lazy loaded (three.js stays out of the main bundle): perspective / top / front, drag,
+  zoom and rotate (with button alternatives), dimensions, item highlight, material categories and color family.
+- Build sequence in six figures: footprint → structure → utilities (schematic) → equipment (with door swings) →
+  surfaces → finished. Studio: stage picker and *Play the build*. Home: scroll-driven story beside a sticky model.
+- Theme-aware: the drawing reads ArkansDS tokens; respects reduced motion.
+
+Still open:
+- Licensed manufacturer 3D assets (DCS) mapped to catalog entries; verified heights, cutouts and clearances.
+- Real material textures from SKD's approved library (§12); AI lifestyle images labeled *conceptual*.
+- Equipment replacement directly in 3D (drag to move between runs) and comparison of alternatives side by side.
+- Manual screen reader and touch testing of the 3D view; performance budget on low-end phones.
 
 ## Open decisions for SKD
 

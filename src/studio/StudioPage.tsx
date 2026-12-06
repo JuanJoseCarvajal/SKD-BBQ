@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { useLocation } from 'react-router';
-import { Button, Dialog, InlineAlert, LinkButton, Stepper, ToastRegion, showToast, type InlineAlertStatus } from '@arkansds/react';
+import { Button, Dialog, InlineAlert, LinkButton, Stepper, ToastRegion, ToggleButtonGroup, showToast, type InlineAlertStatus } from '@arkansds/react';
 import { computeGeometry, encodeConfiguration, RUN_ROLES, type Configuration } from '../domain/config.ts';
 import { evaluate, type Finding, type Severity } from '../domain/rules.ts';
 import { computeEstimate } from '../domain/estimate.ts';
@@ -9,6 +9,7 @@ import { useI18n } from '../i18n/I18nProvider.tsx';
 import type { Dictionary } from '../i18n/en.ts';
 import { ROUTES } from '../app/routes.ts';
 import { PlanView } from './PlanView.tsx';
+import { ModelView } from './model/ModelView.tsx';
 import { EstimateTable } from './Estimate.tsx';
 import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, type StepProps } from './Steps.tsx';
 import { initialConfiguration, saveDesign, useStudio } from './useStudio.ts';
@@ -41,6 +42,12 @@ export function StudioPage() {
   const { config } = studio;
   const [step, setStep] = useState(0);
   const [units, setUnits] = useState<Units>('imperial');
+  const [drawing, setDrawing] = useState<'plan' | 'model'>(() => {
+    const v = new URLSearchParams(location.search).get('view');
+    if (v === '3d') return 'model';
+    if (v === '2d') return 'plan';
+    return window.matchMedia?.('(min-width: 1024px)').matches ? 'model' : 'plan';
+  });
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const firstRender = useRef(true);
@@ -103,7 +110,12 @@ export function StudioPage() {
 
       <div className={s.workspace}>
         <div className={s.canvas}>
-          <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} />
+          <ToggleButtonGroup label={t.model.modeLabel} size="sm" value={[drawing]} disallowEmptySelection
+            onChange={(v) => v[0] && setDrawing(v[0] as 'plan' | 'model')}
+            items={[{ id: 'plan', label: t.model.modes.plan }, { id: 'model', label: t.model.modes.model }]} />
+          {drawing === 'plan'
+            ? <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} />
+            : <ModelView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} />}
           <InlineAlert status={statusAlert} title={st.status[status]}>{st.statusNote}</InlineAlert>
         </div>
 

@@ -3,7 +3,8 @@
 Public website, Kitchen Design Studio (configurator) and customer project portal for Summer Kitchen Design (SKD).
 UI is built on **ArkansDS** (brand `skd`): `@arkansds/react` components and `--ark-` tokens only.
 
-> Status: Phase 1 (scaffold + homepage). See [docs/ROADMAP.md](docs/ROADMAP.md).
+> Status: Phase 1 (scaffold + homepage), Phase 2 (Design Studio 2D) and the first Phase 7 increment (3D line-to-render
+> build model). See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Requirements
 
@@ -48,7 +49,8 @@ src/
   i18n/       en / es dictionaries and provider
   layout/     Site header and footer (compositions of DS components)
   pages/      Pages; routes not yet built render PlaceholderPage
-  domain/     Product vocabulary shared by site and configurator (layouts, families, stages)
+  domain/     Configuration model, rules, estimate and 3D scene description (pure, tested)
+  studio/     Kitchen Design Studio; studio/model is the lazily loaded 3D view (React Three Fiber)
   assets/     SKD logo
 docs/         Roadmap and DS requests
 vendor/       ArkansDS submodule

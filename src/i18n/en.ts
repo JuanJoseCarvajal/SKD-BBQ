@@ -1,4 +1,5 @@
 import type { FamilyId, LayoutId, StageId } from '../domain/catalog.ts';
+import { modelEn } from './model.en.ts';
 import { studioEn } from './studio.en.ts';
 
 /** US English (primary). Copy rule: no prices, reviews, certifications, partnerships or metrics until SKD verifies them. */
@@ -36,6 +37,11 @@ export const en = {
       build: { title: 'Watch it come to life', body: 'Follow construction milestones, progress photos, approvals and documents, then keep warranties and care guides in one place.' },
     } satisfies Record<StageId, { title: string; body: string }>,
     stageLabel: 'Stage',
+    buildEyebrow: 'Watch it take shape',
+    buildTitle: 'From the first line to your finished kitchen',
+    buildLead: 'Every design in the Studio becomes a model built from your own dimensions. Follow how a kitchen comes together, from the footprint on the ground to the finished surfaces.',
+    buildSample: 'Sample: Signature Entertainment Kitchen, L-shaped, with planning sizes.',
+    buildCta: 'Build mine in 3D',
     layoutsTitle: 'Start from a layout',
     layoutsLead: 'Pick the shape closest to your patio. You can change it at any time.',
     layoutCta: 'Start with this layout',
@@ -66,6 +72,7 @@ export const en = {
     closingBody: 'Start designing online, or book a visit and let our team measure and advise on site.',
   },
   studio: studioEn,
+  model: modelEn,
   placeholder: {
     comingSoon: 'This section is being built.',
     backHome: 'Back to home',

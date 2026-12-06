@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { FAMILY_IDS, LAYOUT_IDS, STAGE_IDS } from '../../domain/catalog.ts';
 import { INSTAGRAM_URL, ROUTES } from '../../app/routes.ts';
 import { LayoutPlan } from './LayoutPlan.tsx';
+import { BuildStory } from './BuildStory.tsx';
 import s from './HomePage.module.css';
 
 export function HomePage() {
@@ -49,6 +50,8 @@ export function HomePage() {
           ))}
         </ol>
       </section>
+
+      <BuildStory />
 
       <section className={`${s.section} ${s.alt}`} aria-labelledby="layouts-title">
         <div className={s.sectionInner}>

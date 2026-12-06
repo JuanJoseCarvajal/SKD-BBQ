@@ -22,7 +22,11 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-15 | Tabs, Badge/Tag still open (`InlineAlert`, `Toast` shipped) | Validation states (valid / warning / blocking / pending review), autosave | Info box built from `--ark-color-*-info` tokens |
 | DSR-16 | Date and time picker | Book a Visit (Phase 3) | — |
 | DSR-17 | Data table / description list | Itemized estimate, bill of materials | — |
+| DSR-18 | Icon-only Button (icon prop with required label) | 3D camera buttons (zoom, rotate, reset) | `Button` with an `Icon` child and `aria-label`, wrapped in `Tooltip` |
+| DSR-19 | Viewport / media frame pattern for canvases (aspect ratio, overlay labels, figure badge) | 3D model, future photo viewers | `ModelView.module.css` with `--ark-` tokens |
+| DSR-20 | Visualization tokens: line, grid, dimension and utility colors for drawings (today mapped onto text/border/status roles) | 2D plan and 3D model | `useThemeTokens.ts` reads `text.primary`, `border.default`, `text.warning/info/success` |
+| DSR-21 | Slider (still open from DSR-12) for a scrubbed build sequence | 3D build sequence | `ToggleButtonGroup` of six stages |
 
-Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`. Available for Phase 2: `Stepper`, `TileGroup`,
+Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`; the 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Select`. Available for Phase 2: `Stepper`, `TileGroup`,
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,
 `Popover`, `Tooltip`, `Menu`, `Toast`.
