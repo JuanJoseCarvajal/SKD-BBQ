@@ -76,6 +76,16 @@ export const studioEs: W<typeof studioEn> = {
     tones: { light: 'Claro', medium: 'Medio', dark: 'Oscuro' },
     notChosen: 'Sin elegir',
   },
+  view: {
+    label: 'Vista',
+    plan: 'Vista superior',
+    axo: 'Vista 3D',
+    style: 'Estilo de dibujo',
+    lines: 'Líneas',
+    render: 'Terminado',
+    axoLabel: (summary: string) => `Vista 3D de tu diseño: ${summary}`,
+    axoNote: 'Vista ilustrativa dibujada con tus medidas. Alturas y equipos son medidas de planeación, y los colores no son muestras de producto.',
+  },
   plan: {
     title: 'Vista superior',
     label: (summary: string) => `Vista superior de tu diseño: ${summary}`,

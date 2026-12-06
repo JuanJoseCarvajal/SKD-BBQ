@@ -1,0 +1,18 @@
+.svg { display: block; width: 100%; height: auto; max-height: 62vh; }
+.site { fill: none; stroke: var(--ark-color-border-strong); stroke-width: 1; stroke-dasharray: 6 5; }
+.shaded .site { fill: var(--ark-color-bg-canvas); }
+.footprint { fill: none; stroke: var(--ark-color-text-primary); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.face { fill: none; stroke: var(--ark-color-text-primary); stroke-width: 1.2; stroke-linejoin: round; }
+.shaded .face { stroke-width: 0.8; }
+.shadow { fill: var(--ark-color-text-primary); opacity: 0.12; }
+.mod { fill: none; stroke: var(--ark-color-text-primary); stroke-width: 1; }
+.shaded .cook { fill: #3b3d40; }
+.shaded .refrigeration, .shaded .water { fill: #c9ced3; }
+.shaded .storage { fill: none; }
+.grate { stroke: var(--ark-color-text-secondary); stroke-width: 0.8; fill: none; }
+.shaded .grate { stroke: #8b8f94; }
+.door { fill: none; stroke: var(--ark-color-text-primary); stroke-width: 0.9; }
+.shaded .door { stroke: #6e7277; fill: rgba(220, 224, 228, 0.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .face, .mod, .door, .footprint { transition: fill var(--ark-motion-duration-slow) var(--ark-motion-easing-standard); }
+}

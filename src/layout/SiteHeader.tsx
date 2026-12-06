@@ -1,3 +1,4 @@
+import { Link as RouterLink } from 'react-router';
 import { Button, Link, LinkButton } from '@arkansds/react';
 import { useI18n } from '../i18n/I18nProvider.tsx';
 import { ROUTES } from '../app/routes.ts';
@@ -10,10 +11,10 @@ export function SiteHeader() {
   return (
     <header className={s.header}>
       <div className={s.inner}>
-        <a href="/" className={s.logoLink} aria-label={`${t.brand}, home`}>
+        <RouterLink to="/" className={s.logoLink} aria-label={`${t.brand}, home`}>
           <img src={logo} alt="" className={s.logo} width={56} height={52} />
           <span className={s.wordmark}>Summer Kitchen Design</span>
-        </a>
+        </RouterLink>
         <nav aria-label={t.nav.label} className={s.nav}>
           <ul className={s.navList}>
             {primaryNav.map((r) => (

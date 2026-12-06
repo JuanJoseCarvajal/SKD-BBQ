@@ -80,3 +80,16 @@
 .table tbody th { font-weight: var(--ark-font-weight-regular); }
 .num { text-align: end !important; white-space: nowrap; }
 .pending { color: var(--ark-color-text-secondary); white-space: normal; }
+
+.viewBar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ark-space-3); }
+.axo {
+  margin: 0; display: flex; flex-direction: column; gap: var(--ark-space-3);
+  padding: var(--ark-space-4);
+  background: var(--ark-color-bg-surface);
+  border: var(--ark-border-width-default) solid var(--ark-color-border-default);
+  border-radius: var(--ark-radius-md);
+}
+
+.barActions { display: flex; gap: var(--ark-space-2); flex-wrap: wrap; justify-content: flex-end; }
+.mobileOnly { display: none; }
+@media (max-width: 1023.98px) { .mobileOnly { display: contents; } }

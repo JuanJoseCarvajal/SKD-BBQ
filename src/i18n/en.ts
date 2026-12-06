@@ -28,6 +28,23 @@ export const en = {
     lead: 'Plan the outdoor kitchen that fits your space, choose real appliances and finishes, and see your estimate take shape before anyone visits your home.',
     noAccount: 'No account needed to start designing.',
     heroFigure: 'Top view of an L-shaped outdoor kitchen with a built-in grill, as drawn in the Kitchen Design Studio.',
+    quickStart: 'What are you planning?',
+    heroFigure3d: 'Illustration of an L-shaped outdoor kitchen, drawn by the Kitchen Design Studio from a sample design.',
+    build: {
+      eyebrow: 'From line to finished kitchen',
+      title: 'Watch your kitchen take shape',
+      lead: 'Every SKD design starts as lines on your patio and ends as a kitchen you can cook in. Scroll to follow the process.',
+      figLabel: (n: number, name: string) => `Fig. ${n} · ${name}`,
+      steps: [
+        { name: 'Your space', title: 'It starts with your space', body: 'We trace the patio and the runs your kitchen can use. A consultant confirms every measurement on site.' },
+        { name: 'Structure', title: 'Lines become structure', body: 'Counter runs and corners take their real size. Corners are counted once, so quantities stay honest.' },
+        { name: 'Equipment', title: 'Equipment finds its place', body: 'Grill, burners, refrigeration and storage are placed and checked for fit, landing space and door swing.' },
+        { name: 'Materials', title: 'Materials bring it to life', body: 'Countertop and finish change the look instantly. SKD confirms each product for outdoor use.' },
+        { name: 'Finished', title: 'Ready to build with you', body: 'Your design becomes an itemized estimate and a site visit, then a formal proposal and a construction plan.' },
+      ],
+      cta: 'Start my design',
+      progress: 'Progress',
+    },
     stagesTitle: 'From idea to your first cookout',
     stagesLead: 'One team and one place to follow your project, in three stages.',
     stages: {

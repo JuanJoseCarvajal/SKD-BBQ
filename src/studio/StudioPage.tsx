@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { useLocation } from 'react-router';
-import { Button, Dialog, InlineAlert, LinkButton, Stepper, ToastRegion, showToast, type InlineAlertStatus } from '@arkansds/react';
+import { Button, Dialog, InlineAlert, LinkButton, Stepper, ToastRegion, ToggleButtonGroup, showToast, type InlineAlertStatus } from '@arkansds/react';
 import { computeGeometry, encodeConfiguration, RUN_ROLES, type Configuration } from '../domain/config.ts';
 import { evaluate, type Finding, type Severity } from '../domain/rules.ts';
 import { computeEstimate } from '../domain/estimate.ts';
@@ -9,6 +9,7 @@ import { useI18n } from '../i18n/I18nProvider.tsx';
 import type { Dictionary } from '../i18n/en.ts';
 import { ROUTES } from '../app/routes.ts';
 import { PlanView } from './PlanView.tsx';
+import { IsoView } from './IsoView.tsx';
 import { EstimateTable } from './Estimate.tsx';
 import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, type StepProps } from './Steps.tsx';
 import { initialConfiguration, saveDesign, useStudio } from './useStudio.ts';
@@ -41,6 +42,8 @@ export function StudioPage() {
   const { config } = studio;
   const [step, setStep] = useState(0);
   const [units, setUnits] = useState<Units>('imperial');
+  const [view, setView] = useState<'plan' | 'axo'>('plan');
+  const [drawing, setDrawing] = useState<'lines' | 'render'>('render');
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const firstRender = useRef(true);
@@ -62,7 +65,7 @@ export function StudioPage() {
   }, [step]);
 
   const share = async () => {
-    window.history.replaceState(null, '', shareUrl);
+    try { window.history.replaceState(null, '', shareUrl); } catch { /* sandboxed preview */ }
     try {
       await navigator.clipboard.writeText(shareUrl);
       showToast({ title: st.toasts.linkCopied, status: 'success' });
@@ -103,7 +106,21 @@ export function StudioPage() {
 
       <div className={s.workspace}>
         <div className={s.canvas}>
-          <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} />
+          <div className={s.viewBar}>
+            <ToggleButtonGroup label={st.view.label} size="sm" value={[view]} onChange={(v) => v[0] && setView(v[0] as 'plan' | 'axo')}
+              items={[{ id: 'plan', label: st.view.plan }, { id: 'axo', label: st.view.axo }]} />
+            {view === 'axo' ? (
+              <ToggleButtonGroup label={st.view.style} size="sm" value={[drawing]} onChange={(v) => v[0] && setDrawing(v[0] as 'lines' | 'render')}
+                items={[{ id: 'lines', label: st.view.lines }, { id: 'render', label: st.view.render }]} />
+            ) : null}
+          </div>
+          {view === 'plan' ? <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} /> : (
+            <figure className={s.axo}>
+              <IsoView config={config} geometry={geometry} stage={drawing === 'lines' ? 2 : 4}
+                label={st.view.axoLabel(geometry.runs.map((r) => `${st.runNames[r.role]} ${formatLength(r.length, units)}`).join(', '))} />
+              <figcaption className={s.note}>{st.view.axoNote}</figcaption>
+            </figure>
+          )}
           <InlineAlert status={statusAlert} title={st.status[status]}>{st.statusNote}</InlineAlert>
         </div>
 
@@ -143,7 +160,14 @@ export function StudioPage() {
               <p className={s.estimateTitle}>{st.estimate.preliminary}</p>
               <p className={s.note}>{summary}</p>
             </div>
-            <Button variant="secondary" size="sm" onClick={() => setEstimateOpen(true)}>{st.estimate.view}</Button>
+            <div className={s.barActions}>
+              <Button variant="secondary" size="sm" onClick={() => setEstimateOpen(true)}>{st.estimate.view}</Button>
+              {step < STEPS.length - 1 ? (
+                <span className={s.mobileOnly}>
+                  <Button size="sm" onClick={() => setStep(step + 1)}>{step === STEPS.length - 2 ? st.nav.toReview : st.nav.next}</Button>
+                </span>
+              ) : null}
+            </div>
           </aside>
         </div>
       </div>

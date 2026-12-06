@@ -28,6 +28,23 @@ export const es: Dictionary = {
     lead: 'Planea la cocina exterior que cabe en tu espacio, elige electrodomésticos y acabados reales y mira cómo toma forma tu estimado antes de que alguien visite tu casa.',
     noAccount: 'No necesitas una cuenta para empezar a diseñar.',
     heroFigure: 'Vista superior de una cocina exterior en L con parrilla empotrada, dibujada en el Kitchen Design Studio.',
+    quickStart: '¿Qué estás planeando?',
+    heroFigure3d: 'Ilustración de una cocina exterior en L, dibujada por el Kitchen Design Studio a partir de un diseño de ejemplo.',
+    build: {
+      eyebrow: 'De la línea a la cocina terminada',
+      title: 'Mira cómo toma forma tu cocina',
+      lead: 'Todo diseño de SKD empieza como líneas en tu patio y termina como una cocina en la que puedes cocinar. Desplázate para seguir el proceso.',
+      figLabel: (n: number, name: string) => `Fig. ${n} · ${name}`,
+      steps: [
+        { name: 'Tu espacio', title: 'Todo empieza con tu espacio', body: 'Trazamos el patio y los tramos que puede usar tu cocina. Un asesor confirma cada medida en sitio.' },
+        { name: 'Estructura', title: 'Las líneas se vuelven estructura', body: 'Los tramos y las esquinas toman su tamaño real. Las esquinas se cuentan una sola vez, así las cantidades son honestas.' },
+        { name: 'Equipos', title: 'Los equipos encuentran su lugar', body: 'Parrilla, quemadores, refrigeración y almacenamiento se ubican y se verifica que quepan, que haya mesón de apoyo y que las puertas abran.' },
+        { name: 'Materiales', title: 'Los materiales le dan vida', body: 'El mesón y el acabado cambian el aspecto al instante. SKD confirma cada producto para uso exterior.' },
+        { name: 'Terminado', title: 'Lista para construirla contigo', body: 'Tu diseño se convierte en un estimado detallado y una visita técnica, después en una propuesta formal y un plan de obra.' },
+      ],
+      cta: 'Empezar mi diseño',
+      progress: 'Progreso',
+    },
     stagesTitle: 'De la idea a tu primera parrillada',
     stagesLead: 'Un solo equipo y un solo lugar para seguir tu proyecto, en tres etapas.',
     stages: {

@@ -10,8 +10,12 @@ interface I18nValue { locale: Locale; t: Dictionary; setLocale: (l: Locale) => v
 const I18nContext = createContext<I18nValue | null>(null);
 
 function initialLocale(): Locale {
-  const stored = globalThis.localStorage?.getItem(STORAGE_KEY);
-  return stored === 'es' || stored === 'en' ? stored : 'en';
+  try {
+    const stored = globalThis.localStorage?.getItem(STORAGE_KEY);
+    return stored === 'es' || stored === 'en' ? stored : 'en';
+  } catch {
+    return 'en';
+  }
 }
 
 /** English first (spec §02); Spanish on request. The choice persists and sets `<html lang>`. */
@@ -19,7 +23,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   useEffect(() => {
     document.documentElement.lang = locale;
-    localStorage.setItem(STORAGE_KEY, locale);
+    try { localStorage.setItem(STORAGE_KEY, locale); } catch { /* preference not kept */ }
   }, [locale]);
   const value = useMemo(() => ({ locale, t: DICTIONARIES[locale], setLocale }), [locale]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

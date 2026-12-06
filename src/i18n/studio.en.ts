@@ -73,6 +73,16 @@ export const studioEn = {
     tones: { light: 'Light', medium: 'Medium', dark: 'Dark' },
     notChosen: 'Not chosen yet',
   },
+  view: {
+    label: 'View',
+    plan: 'Top view',
+    axo: '3D view',
+    style: 'Drawing style',
+    lines: 'Lines',
+    render: 'Finished',
+    axoLabel: (summary: string) => `3D view of your design: ${summary}`,
+    axoNote: 'Illustrative view drawn from your dimensions. Heights and equipment are planning sizes, and colors are not product samples.',
+  },
   plan: {
     title: 'Top view',
     label: (summary: string) => `Top view of your design: ${summary}`,
