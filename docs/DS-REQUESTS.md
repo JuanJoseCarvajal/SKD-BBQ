@@ -1,6 +1,6 @@
 # ArkansDS requests from SKD-BBQ
 
-Gaps found while building SKD on ArkansDS (pinned commit `1299104`). Each item states the current local workaround,
+Gaps found while building SKD on ArkansDS (pinned commit `67aceb8`). Each item states the current local workaround,
 which must be removed when the DS ships the capability. Nothing here is a parallel component.
 
 | ID | Request | Needed for | Local workaround now |
@@ -26,6 +26,7 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-19 | Responsive `Stepper` (compact "Step 3 of 6" on narrow screens) | Studio on mobile | Stepper wraps onto two lines |
 | DSR-20 | Chip / quick-filter link style | Hero quick start ("What are you planning?") | `Link` standalone in a wrapping list |
 | DSR-21 | Sticky action bar pattern (mobile bottom bar with summary and primary action) | Studio compact estimate | Local CSS (`.estimateBar`) |
+| DSR-23 | Mark `@arkansds/react` as side-effect free (`"sideEffects": ["*.css"]`) or add per-component subpath exports | The homepage bundle carries every DS component (~197 KB gzip) even with the studio lazy-loaded; the barrel is not tree-shaken | Studio route is lazy-loaded; nothing else possible app-side |
 | DSR-22 | Drafting-grid / blueprint surface and motion tokens for scroll-linked reveals | Home build sequence, hero figure | Local CSS gradients from `--ark-color-border-default`; motion uses `--ark-motion-*` |
 
 Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`. Available for Phase 2: `Stepper`, `TileGroup`,
