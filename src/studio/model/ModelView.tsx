@@ -44,6 +44,8 @@ interface Props {
   units: Units;
   controls?: 'full' | 'none';
   blockedRuns?: number[];
+  /** Shown instead of the model when WebGL is not available (for example the SVG axonometric). */
+  fallback?: ReactNode;
   /** Controlled build stage; uncontrolled (starts finished) when omitted. */
   stage?: BuildStage;
   onStageChange?: (s: BuildStage) => void;
@@ -51,7 +53,7 @@ interface Props {
   className?: string;
 }
 
-export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], stage: stageProp, onStageChange, className }: Props) {
+export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, className }: Props) {
   const { t } = useI18n();
   const m = t.model;
   const st = t.studio;
@@ -96,8 +98,9 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
   const k = stageIndex(stage);
   const frameKey = `${config.layout}|${resetKey}`;
 
+  if (!canRender && fallback) return <>{fallback}</>;
   const canvas = canRender ? (
-    <WebGLBoundary fallback={<p className={s.fallback}>{m.unavailable}</p>}>
+    <WebGLBoundary fallback={fallback ?? <p className={s.fallback}>{m.unavailable}</p>}>
       <Suspense fallback={<p className={s.fallback}>{m.loading}</p>}>
         <KitchenCanvas scene={scene} stage={stage} view={view} frameKey={frameKey} showDimensions={showDims} blockedRuns={blockedRuns}
           selected={selected} onSelect={controls === 'full' ? setSelected : () => {}} colors={tokens.colors} materials={materials}

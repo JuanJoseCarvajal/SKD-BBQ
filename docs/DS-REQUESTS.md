@@ -21,11 +21,16 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-14 | ✅ Shipped: `Dialog` (with Sheet), `Popover`, `Tooltip` | Configurator mobile, confirmations | — |
 | DSR-15 | Tabs, Badge/Tag still open (`InlineAlert`, `Toast` shipped) | Validation states (valid / warning / blocking / pending review), autosave | Info box built from `--ark-color-*-info` tokens |
 | DSR-16 | Date and time picker | Book a Visit (Phase 3) | — |
-| DSR-17 | Data table / description list | Itemized estimate, bill of materials | — |
-| DSR-18 | Icon-only Button (icon prop with required label) | 3D camera buttons (zoom, rotate, reset) | `Button` with an `Icon` child and `aria-label`, wrapped in `Tooltip` |
-| DSR-19 | Viewport / media frame pattern for canvases (aspect ratio, overlay labels, figure badge) | 3D model, future photo viewers | `ModelView.module.css` with `--ark-` tokens |
-| DSR-20 | Visualization tokens: line, grid, dimension and utility colors for drawings (today mapped onto text/border/status roles) | 2D plan and 3D model | `useThemeTokens.ts` reads `text.primary`, `border.default`, `text.warning/info/success` |
-| DSR-21 | Slider (still open from DSR-12) for a scrubbed build sequence | 3D build sequence | `ToggleButtonGroup` of six stages |
+| DSR-17 | Data table / description list | Itemized estimate, bill of materials | Native `<table>` styled with tokens in `Studio.module.css` |
+| DSR-18 | Visible label option on `ToggleButtonGroup` | Units and color family in the studio | `<p aria-hidden>` label above the group |
+| DSR-19 | Responsive `Stepper` (compact "Step 3 of 6" on narrow screens) | Studio on mobile | Stepper wraps onto two lines |
+| DSR-20 | Chip / quick-filter link style | Hero quick start ("What are you planning?") | `Link` standalone in a wrapping list |
+| DSR-21 | Sticky action bar pattern (mobile bottom bar with summary and primary action) | Studio compact estimate | Local CSS (`.estimateBar`) |
+| DSR-22 | Drafting-grid / blueprint surface and motion tokens for scroll-linked reveals | Home build sequence, hero figure | Local CSS gradients from `--ark-color-border-default`; motion uses `--ark-motion-*` |
+| DSR-23 | Icon-only Button (icon prop with required label) | 3D camera buttons (zoom, rotate, reset) | `Button` with an `Icon` child and `aria-label`, wrapped in `Tooltip` |
+| DSR-24 | Viewport / media frame pattern for canvases (aspect ratio, overlay labels, figure badge) | 3D model, future photo viewers | `ModelView.module.css` with `--ark-` tokens |
+| DSR-25 | Visualization tokens: line, grid, dimension and utility colors for drawings (today mapped onto text/border/status roles) | 2D plan and 3D model | `useThemeTokens.ts` reads `text.primary`, `border.default`, `text.warning/info/success` |
+| DSR-26 | Slider (still open from DSR-12) for a scrubbed build sequence | 3D build sequence | `ToggleButtonGroup` of six stages |
 
 Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`; the 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Select`. Available for Phase 2: `Stepper`, `TileGroup`,
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,

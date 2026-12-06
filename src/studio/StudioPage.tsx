@@ -10,6 +10,7 @@ import type { Dictionary } from '../i18n/en.ts';
 import { ROUTES } from '../app/routes.ts';
 import { PlanView } from './PlanView.tsx';
 import { ModelView } from './model/ModelView.tsx';
+import { IsoView } from './IsoView.tsx';
 import { EstimateTable } from './Estimate.tsx';
 import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, type StepProps } from './Steps.tsx';
 import { initialConfiguration, saveDesign, useStudio } from './useStudio.ts';
@@ -42,11 +43,11 @@ export function StudioPage() {
   const { config } = studio;
   const [step, setStep] = useState(0);
   const [units, setUnits] = useState<Units>('imperial');
-  const [drawing, setDrawing] = useState<'plan' | 'model'>(() => {
+  const [view, setView] = useState<'plan' | 'axo'>(() => {
     const v = new URLSearchParams(location.search).get('view');
-    if (v === '3d') return 'model';
+    if (v === '3d') return 'axo';
     if (v === '2d') return 'plan';
-    return window.matchMedia?.('(min-width: 1024px)').matches ? 'model' : 'plan';
+    return window.matchMedia?.('(min-width: 1024px)').matches ? 'axo' : 'plan';
   });
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
@@ -69,7 +70,7 @@ export function StudioPage() {
   }, [step]);
 
   const share = async () => {
-    window.history.replaceState(null, '', shareUrl);
+    try { window.history.replaceState(null, '', shareUrl); } catch { /* sandboxed preview */ }
     try {
       await navigator.clipboard.writeText(shareUrl);
       showToast({ title: st.toasts.linkCopied, status: 'success' });
@@ -110,12 +111,20 @@ export function StudioPage() {
 
       <div className={s.workspace}>
         <div className={s.canvas}>
-          <ToggleButtonGroup label={t.model.modeLabel} size="sm" value={[drawing]} disallowEmptySelection
-            onChange={(v) => v[0] && setDrawing(v[0] as 'plan' | 'model')}
-            items={[{ id: 'plan', label: t.model.modes.plan }, { id: 'model', label: t.model.modes.model }]} />
-          {drawing === 'plan'
-            ? <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} />
-            : <ModelView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} />}
+          <div className={s.viewBar}>
+            <ToggleButtonGroup label={st.view.label} size="sm" value={[view]} disallowEmptySelection onChange={(v) => v[0] && setView(v[0] as 'plan' | 'axo')}
+              items={[{ id: 'plan', label: st.view.plan }, { id: 'axo', label: st.view.axo }]} />
+          </div>
+          {view === 'plan' ? <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} /> : (
+            // WebGL model; the SVG axonometric is the fallback where WebGL is not available.
+            <ModelView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} fallback={
+              <figure className={s.axo}>
+                <IsoView config={config} geometry={geometry} stage={4}
+                  label={st.view.axoLabel(geometry.runs.map((r) => `${st.runNames[r.role]} ${formatLength(r.length, units)}`).join(', '))} />
+                <figcaption className={s.note}>{st.view.axoNote}</figcaption>
+              </figure>
+            } />
+          )}
           <InlineAlert status={statusAlert} title={st.status[status]}>{st.statusNote}</InlineAlert>
         </div>
 
@@ -155,7 +164,14 @@ export function StudioPage() {
               <p className={s.estimateTitle}>{st.estimate.preliminary}</p>
               <p className={s.note}>{summary}</p>
             </div>
-            <Button variant="secondary" size="sm" onClick={() => setEstimateOpen(true)}>{st.estimate.view}</Button>
+            <div className={s.barActions}>
+              <Button variant="secondary" size="sm" onClick={() => setEstimateOpen(true)}>{st.estimate.view}</Button>
+              {step < STEPS.length - 1 ? (
+                <span className={s.mobileOnly}>
+                  <Button size="sm" onClick={() => setStep(step + 1)}>{step === STEPS.length - 2 ? st.nav.toReview : st.nav.next}</Button>
+                </span>
+              ) : null}
+            </div>
           </aside>
         </div>
       </div>

@@ -3,8 +3,6 @@ type W<T> = T extends string ? string : T extends (...a: infer A) => infer R ? (
 
 /** Copy del modelo 3D (español). */
 export const modelEs: W<typeof modelEn> = {
-  modeLabel: 'Dibujo',
-  modes: { plan: 'Plano 2D', model: 'Modelo 3D' },
   loading: 'Preparando tu vista 3D…',
   unavailable: 'La vista 3D no está disponible en este dispositivo o navegador. Tu plano 2D tiene todas las medidas.',
   label: (layout: string, stage: string) => `Modelo 3D de tu cocina exterior ${layout}, en la etapa ${stage}.`,

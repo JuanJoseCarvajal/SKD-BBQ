@@ -1,7 +1,5 @@
 /** 3D model copy (US English). Same rules as en.ts: no product, installation or construction claims SKD has not verified. */
 export const modelEn = {
-  modeLabel: 'Drawing',
-  modes: { plan: '2D plan', model: '3D model' },
   loading: 'Preparing your 3D view…',
   unavailable: 'The 3D view is not available on this device or browser. Your 2D plan has every dimension.',
   label: (layout: string, stage: string) => `3D model of your ${layout} outdoor kitchen, shown at the ${stage} stage.`,

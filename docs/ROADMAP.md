@@ -31,7 +31,7 @@ Exit: owner approves personas, permission matrix, service-area wording and the d
 
 Pending in Phase 1: real photography (DSR-07), outlined logo (DSR-10), mobile menu (DSR-05).
 
-## Phase 2 — Kitchen Design Studio MVP (2D)  ← next
+## Phase 2 — Kitchen Design Studio MVP (2D)  ← in review
 
 Goal: the configurator works before any account or site visit (§05, §09).
 - **Parametric configuration model** (single source of state, §10): layout, runs with dimensions (imperial, metric
@@ -85,13 +85,16 @@ warranties and maintenance. Role-based access per the Phase 0 matrix.
 
 ## Phase 7 — 3D visualization  ← started (this PR: line-to-render build model)
 
-Done in this increment (see docs/research/3d-build-references.md):
+Reference patterns: docs/REFERENCES.md (observed in a browser) and docs/research/3d-build-references.md.
+The SVG axonometric (`IsoView`) stays as the lightweight drawing for the home page and the no-WebGL fallback.
+
+Done in this increment:
 - `buildScene` (src/domain/scene.ts): deterministic 3D scene from the same configuration as the 2D plan; unit tests
   tie it to quantities and dimensions.
 - React Three Fiber view, lazy loaded (three.js stays out of the main bundle): perspective / top / front, drag,
   zoom and rotate (with button alternatives), dimensions, item highlight, material categories and color family.
 - Build sequence in six figures: footprint → structure → utilities (schematic) → equipment (with door swings) →
-  surfaces → finished. Studio: stage picker and *Play the build*. Home: scroll-driven story beside a sticky model.
+  surfaces → finished. Studio: stage picker and *Play the build*. Home keeps the SVG sequence and links to the Studio in 3D.
 - Theme-aware: the drawing reads ArkansDS tokens; respects reduced motion.
 
 Still open:

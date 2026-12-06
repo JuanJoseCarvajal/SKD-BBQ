@@ -4,7 +4,12 @@ import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { FAMILY_IDS, LAYOUT_IDS, STAGE_IDS } from '../../domain/catalog.ts';
 import { INSTAGRAM_URL, ROUTES } from '../../app/routes.ts';
 import { LayoutPlan } from './LayoutPlan.tsx';
-import { BuildStory } from './BuildStory.tsx';
+import { BuildSequence } from './BuildSequence.tsx';
+import { IsoView } from '../../studio/IsoView.tsx';
+import { computeGeometry, createConfiguration } from '../../domain/config.ts';
+
+const HERO_CONFIG = { ...createConfiguration({ family: 'signature' }), lengths: [168, 108], tone: 'medium' as const };
+const HERO_GEOMETRY = computeGeometry(HERO_CONFIG);
 import s from './HomePage.module.css';
 
 export function HomePage() {
@@ -22,16 +27,28 @@ export function HomePage() {
       <section className={s.hero} aria-labelledby="hero-title">
         <div className={s.heroText}>
           <p className={s.eyebrow}>{h.eyebrow}</p>
-          <h1 id="hero-title" className={s.display}>{h.title}</h1>
+          <h1 id="hero-title" className={s.display}>
+            {h.title.split(/(?<=\.)\s+/).map((line, i) => <span key={i} className={s.line} style={{ animationDelay: `${i * 90}ms` }}>{line}</span>)}
+          </h1>
           <p className={s.lead}>{h.lead}</p>
           {ctas}
           <p className={s.note}>{h.noAccount}</p>
+          <nav aria-label={h.quickStart} className={s.quick}>
+            <p className={s.quickLabel}>{h.quickStart}</p>
+            <ul className={s.chips}>
+              {LAYOUT_IDS.map((id) => (
+                <li key={id}><Link href={`${ROUTES.designer.path}?layout=${id}`} variant="standalone">{h.layouts[id].name}</Link></li>
+              ))}
+            </ul>
+          </nav>
         </div>
         <figure className={s.heroFigure}>
-          <LayoutPlan layout="l-shaped" large />
-          <figcaption className={s.caption}>{h.heroFigure}</figcaption>
+          <IsoView config={HERO_CONFIG} geometry={HERO_GEOMETRY} stage={4} label={h.heroFigure3d} />
+          <figcaption className={s.caption}>{h.heroFigure3d}</figcaption>
         </figure>
       </section>
+
+      <BuildSequence />
 
       <section className={s.section} aria-labelledby="stages-title">
         <header className={s.sectionHead}>
@@ -50,8 +67,6 @@ export function HomePage() {
           ))}
         </ol>
       </section>
-
-      <BuildStory />
 
       <section className={`${s.section} ${s.alt}`} aria-labelledby="layouts-title">
         <div className={s.sectionInner}>
