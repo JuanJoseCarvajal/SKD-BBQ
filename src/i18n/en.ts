@@ -1,0 +1,83 @@
+import type { FamilyId, LayoutId, StageId } from '../domain/catalog.ts';
+
+/** US English (primary). Copy rule: no prices, reviews, certifications, partnerships or metrics until SKD verifies them. */
+export const en = {
+  lang: 'en',
+  skipLink: 'Skip to main content',
+  brand: 'Summer Kitchen Design',
+  nav: {
+    label: 'Main',
+    designer: 'Kitchen Designer',
+    projects: 'Our Projects',
+    layouts: 'Kitchen Layouts',
+    materials: 'Materials & Finishes',
+    appliances: 'Premium Appliances',
+    howItWorks: 'How It Works',
+    about: 'About SKD',
+    serviceAreas: 'Service Areas',
+    faq: 'FAQ',
+    book: 'Book a Visit',
+    myProject: 'My Project',
+  },
+  cta: { design: 'Design My Kitchen', book: 'Book a Site Visit', myProject: 'My Project' },
+  prefs: { switchLanguage: 'Español', switchLanguageLabel: 'Ver el sitio en español', theme: { system: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' } },
+  home: {
+    eyebrow: 'Outdoor kitchens & BBQ islands, designed and built by SKD',
+    title: 'Imagine it. Design it. Build it. Enjoy it.',
+    lead: 'Plan the outdoor kitchen that fits your space, choose real appliances and finishes, and see your estimate take shape before anyone visits your home.',
+    noAccount: 'No account needed to start designing.',
+    heroFigure: 'Top view of an L-shaped outdoor kitchen with a built-in grill, as drawn in the Kitchen Design Studio.',
+    stagesTitle: 'From idea to your first cookout',
+    stagesLead: 'One team and one place to follow your project, in three stages.',
+    stages: {
+      discover: { title: 'Discover your space', body: 'A professional consultation and site assessment confirm what can be built: measurements, access and utilities.' },
+      design: { title: 'Design your kitchen', body: 'Configure layout, appliances and finishes, review an itemized preliminary estimate and approve a formal proposal.' },
+      build: { title: 'Watch it come to life', body: 'Follow construction milestones, progress photos, approvals and documents, then keep warranties and care guides in one place.' },
+    } satisfies Record<StageId, { title: string; body: string }>,
+    stageLabel: 'Stage',
+    layoutsTitle: 'Start from a layout',
+    layoutsLead: 'Pick the shape closest to your patio. You can change it at any time.',
+    layoutCta: 'Start with this layout',
+    layouts: {
+      linear: { name: 'Linear', body: 'One straight run against a wall or railing. Efficient for narrow patios.' },
+      'l-shaped': { name: 'L-shaped', body: 'Two runs at a corner, separating cooking from prep and serving.' },
+      'u-shaped': { name: 'U-shaped', body: 'Three runs around the cook, with the most counter and storage space.' },
+      galley: { name: 'Galley', body: 'Two parallel runs with a walkway between them.' },
+      island: { name: 'Freestanding island', body: 'A single island you can walk around, often the center of the patio.' },
+      'kitchen-plus-island': { name: 'Kitchen + entertainment island', body: 'A cooking run plus a separate island for guests to gather.' },
+    } satisfies Record<LayoutId, { name: string; body: string }>,
+    familiesTitle: 'Three ways to begin',
+    familiesLead: 'Curated starting points, not fixed packages. Every option stays configurable.',
+    families: {
+      essential: { name: 'Essential Outdoor Kitchen', body: 'A built-in grill, prep space and storage. The core of a great outdoor kitchen.' },
+      signature: { name: 'Signature Entertainment Kitchen', body: 'Room to host: refrigeration, extra burners and seating for guests.' },
+      bespoke: { name: 'Bespoke Culinary Kitchen', body: 'For serious cooks: specialty equipment, premium finishes and a fully custom layout.' },
+    } satisfies Record<FamilyId, { name: string; body: string }>,
+    familyCta: 'Explore this starting point',
+    pricingNote: 'Estimates appear in the Design Studio once each price is confirmed by SKD. Final pricing always follows a site assessment.',
+    projectsTitle: 'Real projects, real homes',
+    projectsBody: 'We are preparing detailed case studies of completed SKD kitchens, each linked to its layout, materials and appliances. Until then, see recent work on Instagram.',
+    projectsInstagram: 'SKD on Instagram',
+    photoPending: 'Project photography coming soon',
+    trustTitle: 'Designed with your safety in mind',
+    trustBody: 'Every design is checked against appliance specifications. Gas, electrical and structural details are always reviewed by a professional before construction.',
+    closingTitle: 'Ready to see what fits your space?',
+    closingBody: 'Start designing online, or book a visit and let our team measure and advise on site.',
+  },
+  placeholder: {
+    comingSoon: 'This section is being built.',
+    backHome: 'Back to home',
+    phase: (n: number) => `Planned for phase ${n} of the platform roadmap.`,
+  },
+  footer: {
+    tagline: 'Premium outdoor kitchens and BBQ islands.',
+    explore: 'Explore',
+    company: 'Company',
+    customers: 'Customers',
+    serviceNote: 'Service area coverage is being confirmed. Enter your ZIP code when you book a visit.',
+    rights: (year: number) => `© ${year} Summer Kitchen Design. All rights reserved.`,
+  },
+};
+
+type Widen<T> = T extends string ? string : T extends (...a: infer A) => infer R ? (...a: A) => R : { [K in keyof T]: Widen<T[K]> };
+export type Dictionary = Widen<typeof en>;

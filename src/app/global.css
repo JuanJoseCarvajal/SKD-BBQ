@@ -1,0 +1,23 @@
+/*
+ * App-level layout variables. ArkansDS has no layout tokens yet (DS request DSR-01): these stay local,
+ * are built from --ark- tokens where one exists, and move to the DS once it ships them.
+ */
+:root {
+  --skd-container-max: 1200px;
+  --skd-gutter: var(--ark-space-5);
+  --skd-section-y: calc(var(--ark-space-6) * 2);
+}
+@media (max-width: 767.98px) {
+  :root { --skd-gutter: var(--ark-space-4); --skd-section-y: var(--ark-space-6); }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ark-color-bg-canvas);
+  color: var(--ark-color-text-primary);
+  font-family: var(--ark-font-family-base);
+  font-size: var(--ark-font-size-md);
+  line-height: var(--ark-font-line-height-body);
+}
+img, svg { max-width: 100%; }

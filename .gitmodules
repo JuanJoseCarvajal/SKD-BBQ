@@ -1,0 +1,4 @@
+[submodule "vendor/arkansds"]
+	path = vendor/arkansds
+	url = https://github.com/JuanJoseCarvajal/ArkansDS.git
+	branch = main

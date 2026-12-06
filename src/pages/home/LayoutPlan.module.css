@@ -1,0 +1,16 @@
+.plan { display: block; width: 100%; height: auto; aspect-ratio: 12 / 10; }
+.large { max-width: 520px; }
+.patio {
+  fill: var(--ark-color-bg-canvas);
+  stroke: var(--ark-color-border-strong);
+  stroke-width: 0.06;
+  stroke-dasharray: 0.25 0.18;
+}
+.counter, .island {
+  fill: var(--ark-color-bg-surface-raised);
+  stroke: var(--ark-color-text-primary);
+  stroke-width: 0.08;
+}
+.island { rx: 0.3; }
+.grill { fill: var(--ark-color-action-primary-bg); stroke: var(--ark-color-text-primary); stroke-width: 0.08; }
+.burners circle { fill: none; stroke: var(--ark-color-action-primary-text); stroke-width: 0.07; }
