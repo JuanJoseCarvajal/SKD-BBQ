@@ -1,4 +1,5 @@
 import type { Dictionary } from './en.ts';
+import { studioEs } from './studio.es.ts';
 
 /** Spanish (secondary). Same copy rules as `en.ts`. */
 export const es: Dictionary = {
@@ -64,6 +65,7 @@ export const es: Dictionary = {
     closingTitle: '¿Listo para ver qué cabe en tu espacio?',
     closingBody: 'Empieza a diseñar en línea, o agenda una visita y deja que nuestro equipo mida y te asesore en sitio.',
   },
+  studio: studioEs,
   placeholder: {
     comingSoon: 'Esta sección está en construcción.',
     backHome: 'Volver al inicio',

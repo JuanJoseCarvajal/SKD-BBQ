@@ -1,4 +1,5 @@
 import type { FamilyId, LayoutId, StageId } from '../domain/catalog.ts';
+import { studioEn } from './studio.en.ts';
 
 /** US English (primary). Copy rule: no prices, reviews, certifications, partnerships or metrics until SKD verifies them. */
 export const en = {
@@ -64,6 +65,7 @@ export const en = {
     closingTitle: 'Ready to see what fits your space?',
     closingBody: 'Start designing online, or book a visit and let our team measure and advise on site.',
   },
+  studio: studioEn,
   placeholder: {
     comingSoon: 'This section is being built.',
     backHome: 'Back to home',
