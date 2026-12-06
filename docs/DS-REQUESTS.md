@@ -26,7 +26,7 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-19 | Responsive `Stepper` (compact "Step 3 of 6" on narrow screens) | Studio on mobile | Stepper wraps onto two lines |
 | DSR-20 | Chip / quick-filter link style | Hero quick start ("What are you planning?") | `Link` standalone in a wrapping list |
 | DSR-21 | Sticky action bar pattern (mobile bottom bar with summary and primary action) | Studio compact estimate | Local CSS (`.estimateBar`) |
-| DSR-24 | Image / Figure component (aspect ratio, `srcset`, caption slot, loading placeholder) | Real project photos on home and future Projects page | Plain `<img>` + `<figcaption>` styled with `--ark-*` tokens |
+| DSR-24 | ✅ Shipped in ArkansDS e952e1c: `Image` (@arkansds/react/image). Image / Figure component (aspect ratio, `srcset`, caption slot, loading placeholder) | Real project photos on home and future Projects page | Hero and gallery use `Image`; the process crossfade keeps a decorative native img |
 | DSR-23 | ✅ Shipped in ArkansDS 626693c: `sideEffects`, lazy Toast queue, per-component subpaths | Home entry chunk went from 196.4 KB to 127.7 KB gzip (−35%) with the studio lazy-loaded | — |
 | DSR-22 | Drafting-grid / blueprint surface and motion tokens for scroll-linked reveals | Home build sequence, hero figure | Local CSS gradients from `--ark-color-border-default`; motion uses `--ark-motion-*` |
 

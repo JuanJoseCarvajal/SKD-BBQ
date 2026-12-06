@@ -1,4 +1,5 @@
 import { Link, LinkButton } from '@arkansds/react';
+import { Image } from '@arkansds/react/image';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { LAYOUT_IDS } from '../../domain/catalog.ts';
 import { INSTAGRAM_URL, ROUTES } from '../../app/routes.ts';
@@ -46,10 +47,8 @@ export function HomePage() {
           <p className={s.note}>{h.noAccount}</p>
         </div>
         {hero ? (
-          <figure className={s.heroPhoto}>
-            <img src={hero.src} srcSet={hero.srcSet} sizes="(min-width: 1024px) 50vw, 100vw" width={hero.width} height={hero.height} alt={hero.alt} fetchPriority="high" />
-            <figcaption className={s.caption}>{h.projectsCaption(hero.place, formatMonth(hero.date, locale))}</figcaption>
-          </figure>
+          <Image className={s.heroPhoto} ratio="portrait" loading="eager" src={hero.src} srcSet={hero.srcSet} sizes="(min-width: 1024px) 50vw, 100vw"
+            alt={hero.alt} caption={h.projectsCaption(hero.place, formatMonth(hero.date, locale))} />
         ) : (
           <figure className={s.heroFigure}>
             <IsoView config={HERO_CONFIG} geometry={HERO_GEOMETRY} stage={4} label={h.heroFigure3d} />
@@ -86,10 +85,8 @@ export function HomePage() {
             <ul className={s.gallery}>
               {gallery.map((p, i) => (
                 <li key={p.src} className={i === 0 ? s.galleryWide : undefined}>
-                  <figure className={s.galleryItem}>
-                    <img src={p.src} srcSet={p.srcSet} sizes="(min-width: 1024px) 50vw, 100vw" width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
-                    <figcaption className={s.caption}>{h.projectsCaption(p.place, formatMonth(p.date, locale))}</figcaption>
-                  </figure>
+                  <Image ratio={i === 0 ? 'wide' : 'landscape'} src={p.src} srcSet={p.srcSet} sizes={i === 0 ? '100vw' : '(min-width: 768px) 33vw, 100vw'}
+                    alt={p.alt} caption={h.projectsCaption(p.place, formatMonth(p.date, locale))} />
                 </li>
               ))}
             </ul>
