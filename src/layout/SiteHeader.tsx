@@ -1,5 +1,4 @@
-import { useNavigate } from 'react-router';
-import { Button, Link } from '@arkansds/react';
+import { Button, Link, LinkButton } from '@arkansds/react';
 import { useI18n } from '../i18n/I18nProvider.tsx';
 import { ROUTES } from '../app/routes.ts';
 import logo from '../assets/skd-logo.svg';
@@ -7,7 +6,6 @@ import s from './SiteHeader.module.css';
 
 export function SiteHeader() {
   const { t, locale, setLocale } = useI18n();
-  const navigate = useNavigate();
   const primaryNav = [ROUTES.designer, ROUTES.projects, ROUTES.layouts, ROUTES.howItWorks];
   return (
     <header className={s.header}>
@@ -28,7 +26,7 @@ export function SiteHeader() {
           <Button variant="secondary" size="sm" onClick={() => setLocale(locale === 'en' ? 'es' : 'en')} aria-label={t.prefs.switchLanguageLabel}>
             {t.prefs.switchLanguage}
           </Button>
-          <Button size="sm" onClick={() => navigate(ROUTES.book.path)}>{t.cta.book}</Button>
+          <LinkButton size="sm" href={ROUTES.book.path}>{t.cta.book}</LinkButton>
         </div>
       </div>
     </header>

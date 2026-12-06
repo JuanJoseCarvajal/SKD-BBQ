@@ -1,5 +1,4 @@
-import { useNavigate } from 'react-router';
-import { Button, Card, Link, Icon } from '@arkansds/react';
+import { Card, Icon, Link, LinkButton } from '@arkansds/react';
 import { Camera, ShieldCheck } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { FAMILY_IDS, LAYOUT_IDS, STAGE_IDS } from '../../domain/catalog.ts';
@@ -10,11 +9,10 @@ import s from './HomePage.module.css';
 export function HomePage() {
   const { t } = useI18n();
   const h = t.home;
-  const navigate = useNavigate();
   const ctas = (
     <div className={s.ctaRow}>
-      <Button size="lg" onClick={() => navigate(ROUTES.designer.path)}>{t.cta.design}</Button>
-      <Button size="lg" variant="secondary" onClick={() => navigate(ROUTES.book.path)}>{t.cta.book}</Button>
+      <LinkButton size="lg" href={ROUTES.designer.path}>{t.cta.design}</LinkButton>
+      <LinkButton size="lg" variant="secondary" href={ROUTES.book.path}>{t.cta.book}</LinkButton>
     </div>
   );
 
