@@ -26,16 +26,17 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-19 | Responsive `Stepper` (compact "Step 3 of 6" on narrow screens) | Studio on mobile | Stepper wraps onto two lines |
 | DSR-20 | Chip / quick-filter link style | Hero quick start ("What are you planning?") | `Link` standalone in a wrapping list |
 | DSR-21 | Sticky action bar pattern (mobile bottom bar with summary and primary action) | Studio compact estimate | Local CSS (`.estimateBar`) |
-| DSR-23 | Mark `@arkansds/react` as side-effect free (`"sideEffects": ["*.css"]`) or add per-component subpath exports | The homepage bundle carries every DS component (~197 KB gzip) even with the studio lazy-loaded; the barrel is not tree-shaken | Studio route is lazy-loaded; nothing else possible app-side |
+| DSR-24 | ✅ Shipped in ArkansDS e952e1c: `Image` (@arkansds/react/image). Image / Figure component (aspect ratio, `srcset`, caption slot, loading placeholder) | Real project photos on home and future Projects page | Hero and gallery use `Image`; the process crossfade keeps a decorative native img |
+| DSR-23 | ✅ Shipped in ArkansDS 626693c: `sideEffects`, lazy Toast queue, per-component subpaths | Home entry chunk went from 196.4 KB to 127.7 KB gzip (−35%) with the studio lazy-loaded | — |
 | DSR-22 | Drafting-grid / blueprint surface and motion tokens for scroll-linked reveals | Home build sequence, hero figure | Local CSS gradients from `--ark-color-border-default`; motion uses `--ark-motion-*` |
-| DSR-24 | Icon-only Button (icon prop with required label) | 3D camera buttons (zoom, rotate, reset) | `Button` with an `Icon` child and `aria-label`, wrapped in `Tooltip` |
-| DSR-25 | Viewport / media frame pattern for canvases (aspect ratio, overlay labels, figure badge) | 3D model, future photo viewers | `ModelView.module.css` with `--ark-` tokens |
-| DSR-26 | Visualization tokens: line, grid, dimension and utility colors for drawings (today mapped onto text/border/status roles) | 2D plan and 3D model | `useThemeTokens.ts` reads `text.primary`, `border.default`, `text.warning/info/success` |
-| DSR-27 | Slider (still open from DSR-12) for a scrubbed build sequence | 3D build sequence | `ToggleButtonGroup` of six stages |
-| DSR-28 | Hotspot / marker button (round, over media, pressed state, 24px+ target) | Item nodes on the 3D model | Native `<button>` styled with `--ark-` tokens in `ModelView.module.css` |
-| DSR-29 | Callout / annotation pattern (leader line + card anchored to a point) | Item details on the 3D model | Local CSS card on `bg.overlay` with a leader line |
-| DSR-30 | Scoped theme helper (`applyTheme` on a subtree with a fixed color scheme) | Dark blueprint stage inside light pages | `useThemeTokens` copies `<html>` theme attributes onto the stage with `data-color-scheme="dark"` |
+| DSR-25 | Icon-only Button (icon prop with required label) | 3D camera buttons (zoom, rotate, reset) | `Button` with an `Icon` child and `aria-label`, wrapped in `Tooltip` |
+| DSR-26 | Viewport / media frame pattern for canvases (aspect ratio, overlay labels, figure badge) | 3D model, future photo viewers | `ModelView.module.css` with `--ark-` tokens |
+| DSR-27 | Visualization tokens: line, grid, dimension and utility colors for drawings (today mapped onto text/border/status roles) | 2D plan and 3D model | `useThemeTokens.ts` reads `text.primary`, `border.default`, `text.warning/info/success` |
+| DSR-28 | Slider (still open from DSR-12) for a scrubbed build sequence | 3D build sequence | `ToggleButtonGroup` of six stages |
+| DSR-29 | Hotspot / marker button (round, over media, pressed state, 24px+ target) | Item nodes on the 3D model | Native `<button>` styled with `--ark-` tokens in `ModelView.module.css` |
+| DSR-30 | Callout / annotation pattern (leader line + card anchored to a point) | Item details on the 3D model | Local CSS card on `bg.overlay` with a leader line |
+| DSR-31 | Scoped theme helper (`applyTheme` on a subtree with a fixed color scheme) | Dark blueprint stage inside light pages | `useThemeTokens` copies `<html>` theme attributes onto the stage with `data-color-scheme="dark"` |
 
-Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`; the 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Select`. Available for Phase 2: `Stepper`, `TileGroup`,
+Home uses `LinkButton` and `Link` only (Card dropped in the minimal redesign). Available for Phase 2: `Stepper`, `TileGroup`, The 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Button`, `Icon`.
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,
 `Popover`, `Tooltip`, `Menu`, `Toast`.

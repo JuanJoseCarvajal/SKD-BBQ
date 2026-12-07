@@ -36,9 +36,7 @@ export const modelEs: W<typeof modelEn> = {
     label: 'Vista terminada',
     render: 'Render 3D',
     photo: 'Proyecto real',
-    concept: 'Imagen conceptual',
     projectPhoto: 'Proyecto real de SKD',
-    conceptual: 'Imagen conceptual, no es tu diseño',
   },
   disclaimer: 'Modelo ilustrativo dibujado a escala con tus medidas. Las alturas, las formas de los equipos, los colores y los recorridos de instalaciones son valores de planificación, no planos de construcción.',
 };

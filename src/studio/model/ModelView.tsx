@@ -11,7 +11,7 @@ import type { Configuration, Geometry } from '../../domain/config.ts';
 import { RUN_ROLES } from '../../domain/config.ts';
 import { MODULES } from '../../domain/modules.ts';
 import { previewMaterials } from '../../domain/materialPreview.ts';
-import { imageFor } from '../../domain/renderImages.ts';
+import type { ProjectPhoto } from '../../assets/projects/photos.ts';
 import { BUILD_STAGES, VIEWS, buildScene, stageIndex, type BuildStage, type Vec3, type View } from '../../domain/scene.ts';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { capitalize, formatLength, type Units } from '../format.ts';
@@ -52,9 +52,11 @@ interface Props {
   /** Slow turntable while the model is on screen (home story). */
   autoRotate?: boolean;
   className?: string;
+  /** Real SKD project photo shown at the finished stage. Only real, SKD-built work (see assets/projects/photos.ts). */
+  photo?: ProjectPhoto | null;
 }
 
-export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, autoRotate, className }: Props) {
+export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, autoRotate, className, photo = null }: Props) {
   const { t, locale } = useI18n();
   const m = t.model;
   const st = t.studio;
@@ -102,8 +104,8 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, stage]);
 
-  // Render → image: the last step swaps the render for a real project photo (or a labeled conceptual image).
-  const image = useMemo(() => imageFor(config.layout, config.family), [config.layout, config.family]);
+  // Render → photo: the last step can swap the render for a real SKD project photo. Without one, the render stays.
+  const image = photo;
   const [finish, setFinish] = useState<'render' | 'image'>('image');
   const showImage = !!image && k === BUILD_STAGES.length - 1 && finish === 'image';
 
@@ -186,9 +188,10 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
         ) : null}
         {image ? (
           <figure className={`${s.photo} ${showImage ? s.photoOn : ''}`} aria-hidden={!showImage}>
-            <img src={image.src} alt={showImage ? image.alt[locale === 'es' ? 'es' : 'en'] : ''} loading="lazy" />
+            <img src={image.src} srcSet={image.srcSet} sizes="(min-width: 1024px) 60vw, 100vw" width={image.width} height={image.height}
+              alt={showImage ? image.alt : ''} loading="lazy" />
             <figcaption className={s.photoBadge}>
-              {image.kind === 'project-photo' ? m.image.projectPhoto : m.image.conceptual} · {image.credit}
+              {[m.image.projectPhoto, image.place].filter(Boolean).join(' · ')}
             </figcaption>
           </figure>
         ) : null}
@@ -231,7 +234,7 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
           {image && k === BUILD_STAGES.length - 1 ? (
             <ToggleButtonGroup label={m.image.label} size="sm" value={[finish]} disallowEmptySelection
               onChange={(v) => v[0] && setFinish(v[0] as 'render' | 'image')}
-              items={[{ id: 'render', label: m.image.render }, { id: 'image', label: image.kind === 'project-photo' ? m.image.photo : m.image.concept }]} />
+              items={[{ id: 'render', label: m.image.render }, { id: 'image', label: m.image.photo }]} />
           ) : null}
           <p className={s.stageBody} aria-live="polite">
             <strong>{m.fig(k + 1)} · {stageName}.</strong> {m.stages[stage].body}

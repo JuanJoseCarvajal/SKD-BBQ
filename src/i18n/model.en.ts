@@ -33,9 +33,7 @@ export const modelEn = {
     label: 'Finished view',
     render: '3D render',
     photo: 'Real project',
-    concept: 'Conceptual image',
     projectPhoto: 'Real SKD project',
-    conceptual: 'Conceptual image, not your design',
   },
   disclaimer: 'Illustrative model drawn to scale from your dimensions. Heights, equipment shapes, colors and utility routes are planning values, not construction drawings.',
 };

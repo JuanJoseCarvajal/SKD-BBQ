@@ -9,6 +9,7 @@ import { computeGeometry, createConfiguration } from '../../domain/config.ts';
 import { BUILD_STAGES, type BuildStage } from '../../domain/scene.ts';
 import { ROUTES } from '../../app/routes.ts';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
+import { photoForLayout } from '../../assets/projects/photos.ts';
 import { ModelView } from '../../studio/model/ModelView.tsx';
 import s from './BuildStory.module.css';
 
@@ -53,7 +54,7 @@ export function BuildStory() {
       </header>
       <div className={s.layout}>
         <div className={s.sticky}>
-          <ModelView config={config} geometry={geometry} units="imperial" controls="none" stage={stage} autoRotate />
+          <ModelView config={config} geometry={geometry} units="imperial" controls="none" stage={stage} autoRotate photo={photoForLayout(config.layout)} />
           <p className={s.sample}>{h.build.sample}</p>
         </div>
         {!wide ? (

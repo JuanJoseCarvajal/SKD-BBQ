@@ -10,6 +10,7 @@ import type { Dictionary } from '../i18n/en.ts';
 import { ROUTES } from '../app/routes.ts';
 import { PlanView } from './PlanView.tsx';
 import { ModelView } from './model/ModelView.tsx';
+import { photoForLayout } from '../assets/projects/photos.ts';
 import { IsoView } from './IsoView.tsx';
 import { EstimateTable } from './Estimate.tsx';
 import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, type StepProps } from './Steps.tsx';
@@ -117,7 +118,7 @@ export function StudioPage() {
           </div>
           {view === 'plan' ? <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} /> : (
             // WebGL model; the SVG axonometric is the fallback where WebGL is not available.
-            <ModelView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} fallback={
+            <ModelView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} photo={photoForLayout(config.layout)} fallback={
               <figure className={s.axo}>
                 <IsoView config={config} geometry={geometry} stage={4}
                   label={st.view.axoLabel(geometry.runs.map((r) => `${st.runNames[r.role]} ${formatLength(r.length, units)}`).join(', '))} />
