@@ -1,12 +1,9 @@
-import { Button, Link } from '@arkansds/react';
-import type { ColorSchemeChoice } from '../app/theme.ts';
+import { Link } from '@arkansds/react';
 import { useI18n } from '../i18n/I18nProvider.tsx';
 import { INSTAGRAM_URL, ROUTES } from '../app/routes.ts';
 import s from './SiteFooter.module.css';
 
-const NEXT_SCHEME: Record<ColorSchemeChoice, ColorSchemeChoice> = { system: 'light', light: 'dark', dark: 'system' };
-
-export function SiteFooter({ colorScheme, onColorScheme }: { colorScheme: ColorSchemeChoice; onColorScheme: (c: ColorSchemeChoice) => void }) {
+export function SiteFooter() {
   const { t } = useI18n();
   const groups = [
     { title: t.footer.explore, routes: [ROUTES.designer, ROUTES.layouts, ROUTES.materials, ROUTES.appliances, ROUTES.projects] },
@@ -21,9 +18,6 @@ export function SiteFooter({ colorScheme, onColorScheme }: { colorScheme: ColorS
           <p className={s.muted}>{t.footer.tagline}</p>
           <p className={s.muted}>{t.footer.serviceNote}</p>
           <Link href={INSTAGRAM_URL} external variant="standalone">Instagram</Link>
-          <Button variant="secondary" size="sm" onClick={() => onColorScheme(NEXT_SCHEME[colorScheme])}>
-            {t.prefs.theme[colorScheme]}
-          </Button>
         </div>
         {groups.map((g) => (
           <nav key={g.title} aria-label={g.title} className={s.group}>

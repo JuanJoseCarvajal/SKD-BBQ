@@ -1,5 +1,7 @@
 import type { Dictionary } from './en.ts';
+import { modelEs } from './model.es.ts';
 import { studioEs } from './studio.es.ts';
+import { bookEs } from './book.es.ts';
 
 /** Spanish (secondary). Same copy rules as `en.ts`. */
 export const es: Dictionary = {
@@ -21,7 +23,7 @@ export const es: Dictionary = {
     myProject: 'Mi proyecto',
   },
   cta: { design: 'Diseñar mi cocina', book: 'Agendar visita técnica', myProject: 'Mi proyecto' },
-  prefs: { switchLanguage: 'English', switchLanguageLabel: 'View the site in English', theme: { system: 'Tema: auto', light: 'Tema: claro', dark: 'Tema: oscuro' } },
+  prefs: { theme: { toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro' } },
   home: {
     eyebrow: 'Cocinas exteriores e islas BBQ, diseñadas y construidas por SKD',
     title: 'Imagínala. Diséñala. Constrúyela. Disfrútala.',
@@ -31,22 +33,35 @@ export const es: Dictionary = {
     quickStart: '¿Qué estás planeando?',
     heroFigure3d: 'Ilustración de una cocina exterior en L, dibujada por el Kitchen Design Studio a partir de un diseño de ejemplo.',
     build: {
-      eyebrow: 'Cómo funciona',
-      title: 'Cuatro pasos, de una línea en tu patio a tu primera parrillada',
-      lead: 'Desplázate para seguir una cocina de ejemplo, de la primera línea al dibujo terminado.',
-      figLabel: (n: number, name: string) => `${String(n).padStart(2, '0')} · ${name}`,
-      steps: [
-        { name: 'Líneas', title: 'Imagínala', body: 'Elige la forma más parecida a tu patio y traza el espacio que puede usar tu cocina. No necesitas una cuenta.' },
-        { name: 'Diseño', title: 'Diséñala', body: 'Ubica la parrilla, la refrigeración y el almacenamiento, elige acabados y mira cómo se arma un estimado detallado.' },
-        { name: 'Render', title: 'Constrúyela', body: 'Un asesor de SKD confirma cada medida en sitio. Gas, electricidad y estructura siempre los revisa un profesional antes de construir.' },
-        { name: 'Terminada', title: 'Disfrútala', body: 'Cocina, recibe a los tuyos y pasa la tarde afuera, en una cocina hecha para tu espacio.' },
-      ],
+      eyebrow: 'De la línea a la cocina',
+      title: 'Mira cómo se construye una cocina, línea por línea',
+      lead: 'Seis figuras, desde la primera línea en tu patio hasta la cocina terminada. Cada una va con una obra real de SKD en la misma etapa.',
+      sample: 'Diseño de ejemplo: cocina Signature en L, dibujada a escala por el Estudio de Diseño. Modelo de planificación, no un plano de construcción.',
       cta: 'Empezar mi diseño',
-      progress: 'Progreso',
+      scrollHint: 'Desplázate para construir la cocina',
+      prev: 'Etapa anterior',
+      next: 'Etapa siguiente',
+      counter: (n: number, total: number) => `${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
+      realBuild: 'Obra real de SKD',
+      linesOnly: 'Toda cocina SKD empieza aquí: unas líneas medidas en tu patio.',
     },
-    projectsLead: 'Cocinas recientes construidas por SKD en el sur de Florida.',
+    hero: {
+      fig: 'Fig. 00',
+      noPhoto: 'Dibujada por el Estudio de Diseño',
+      photoCaption: 'Proyecto real de SKD',
+      scroll: 'Desplázate para explorar',
+    },
+    walk: {
+      eyebrow: 'Construido por SKD',
+      label: 'Fotos de proyectos',
+      prev: 'Foto anterior',
+      next: 'Foto siguiente',
+      counter: (n: number, total: number) => `${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
+      source: 'Ver la publicación original',
+    },
+    projectsLead: 'Cocinas que SKD ha construido, desde la primera estructura de acero hasta la piedra terminada.',
     projectsCaption: (place: string | undefined, date: string | undefined) => [place, date].filter(Boolean).join(' · '),
-    projectsPhotoNote: 'Proyectos reales de SKD. Fotos con retoque ligero para la web (solo recorte, color y nitidez).',
+    projectsPhotoNote: 'Proyectos reales de SKD. Fotos retocadas para la web (solo encuadre, luz, color y nitidez; no se agrega ni se quita nada).',
     layoutsShort: 'O empieza desde una forma',
     safetyNote: 'Cada diseño se verifica contra las especificaciones de los equipos. Gas, electricidad y estructura siempre los revisa un profesional antes de construir.',
     stagesTitle: 'De la idea a tu primera parrillada',
@@ -87,6 +102,8 @@ export const es: Dictionary = {
     closingBody: 'Empieza a diseñar en línea, o agenda una visita y deja que nuestro equipo mida y te asesore en sitio.',
   },
   studio: studioEs,
+  book: bookEs,
+  model: modelEs,
   placeholder: {
     comingSoon: 'Esta sección está en construcción.',
     backHome: 'Volver al inicio',

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { useLocation } from 'react-router';
-import { Button, Dialog, InlineAlert, LinkButton, Stepper, ToastRegion, ToggleButtonGroup, showToast, type InlineAlertStatus } from '@arkansds/react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import type { BuildStage } from '../domain/scene.ts';
+import { Button, Dialog, Icon, InlineAlert, LinkButton, Stepper, ToastRegion, ToggleButtonGroup, showToast, type InlineAlertStatus } from '@arkansds/react';
 import { computeGeometry, encodeConfiguration, RUN_ROLES, type Configuration } from '../domain/config.ts';
 import { evaluate, type Finding, type Severity } from '../domain/rules.ts';
 import { computeEstimate } from '../domain/estimate.ts';
@@ -9,9 +11,12 @@ import { useI18n } from '../i18n/I18nProvider.tsx';
 import type { Dictionary } from '../i18n/en.ts';
 import { ROUTES } from '../app/routes.ts';
 import { PlanView } from './PlanView.tsx';
+import { ModelView } from './model/ModelView.tsx';
+import { photoForLayout } from '../assets/projects/photos.ts';
 import { IsoView } from './IsoView.tsx';
 import { EstimateTable } from './Estimate.tsx';
-import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, type StepProps } from './Steps.tsx';
+import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, stepInfo, type StepProps } from './Steps.tsx';
+import { FirstVisitNote, InfoHeading, InfoTip } from '../layout/InfoTip.tsx';
 import { initialConfiguration, saveDesign, useStudio } from './useStudio.ts';
 import { formatLength, type Units } from './format.ts';
 import s from './Studio.module.css';
@@ -20,6 +25,10 @@ const STEPS = ['layout', 'dimensions', 'cooking', 'features', 'materials', 'revi
 type StepId = (typeof STEPS)[number];
 const STEP_VIEWS: Record<Exclude<StepId, 'review'>, (p: StepProps) => ReactElement> = {
   layout: LayoutStep, dimensions: DimensionsStep, cooking: CookingStep, features: FeaturesStep, materials: MaterialsStep,
+};
+/** The 3D build follows the wizard: lines while sizing, equipment while choosing it, the render for finishes. */
+const STEP_STAGE: Record<StepId, BuildStage> = {
+  layout: 'footprint', dimensions: 'footprint', cooking: 'equipment', features: 'equipment', materials: 'finished', review: 'finished',
 };
 const SEVERITY_STATUS: Record<Severity, InlineAlertStatus> = { blocking: 'danger', warning: 'warning', improvement: 'info', 'pending-review': 'info' };
 
@@ -42,8 +51,14 @@ export function StudioPage() {
   const { config } = studio;
   const [step, setStep] = useState(0);
   const [units, setUnits] = useState<Units>('imperial');
-  const [view, setView] = useState<'plan' | 'axo'>('plan');
-  const [drawing, setDrawing] = useState<'lines' | 'render'>('render');
+  const [view, setView] = useState<'plan' | 'axo'>(() => {
+    const v = new URLSearchParams(location.search).get('view');
+    if (v === '3d') return 'axo';
+    if (v === '2d') return 'plan';
+    return window.matchMedia?.('(min-width: 1024px)').matches ? 'axo' : 'plan';
+  });
+  const [modelStage, setModelStage] = useState<BuildStage>(STEP_STAGE.layout);
+  useEffect(() => setModelStage(STEP_STAGE[STEPS[step]]), [step]);
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const firstRender = useRef(true);
@@ -84,12 +99,15 @@ export function StudioPage() {
   const summary = `${st.estimate.summaryItems(estimate.lines.length)} · ${st.estimate.summaryPending}`;
 
   return (
-    <div className={s.studio}>
+    <div className={s.studio} style={{ ['--studio-n' as string]: STEPS.length, ['--studio-k' as string]: step }}>
       <header className={s.head}>
-        <div>
-          <h1 className={s.title}>{st.title}</h1>
-          <p className={s.intro}>{st.intro}</p>
-        </div>
+        <InfoHeading tip={
+          <InfoTip label={st.info.label} title={st.title} closeLabel={st.estimate.close}>
+            <p>{st.statusNote}</p><p>{st.info.saves}</p>
+          </InfoTip>
+        }>
+          <h1 className={s.eyebrow}>{st.title}</h1>
+        </InfoHeading>
         <div role="toolbar" aria-label={st.toolbar.label} className={s.toolbar}>
           <Button variant="secondary" size="sm" onClick={studio.undo} disabled={!studio.canUndo}>{st.toolbar.undo}</Button>
           <Button variant="secondary" size="sm" onClick={studio.redo} disabled={!studio.canRedo}>{st.toolbar.redo}</Button>
@@ -97,35 +115,20 @@ export function StudioPage() {
           <Button variant="secondary" size="sm" onClick={share}>{st.toolbar.share}</Button>
           <Button size="sm" onClick={save}>{st.toolbar.save}</Button>
         </div>
+        <div className={s.firstNote}>
+          <FirstVisitNote id="studio" title={st.info.firstTitle} dismissLabel={st.info.dismiss}>
+            {st.statusNote} {st.info.saves}
+          </FirstVisitNote>
+        </div>
       </header>
 
-      <div className={s.stepper}>
-        <Stepper label={st.stepsLabel} current={step} onStepSelect={setStep}
-          steps={STEPS.map((x) => ({ id: x, label: st.steps[x] }))} />
-      </div>
-
       <div className={s.workspace}>
-        <div className={s.canvas}>
-          <div className={s.viewBar}>
-            <ToggleButtonGroup label={st.view.label} size="sm" value={[view]} onChange={(v) => v[0] && setView(v[0] as 'plan' | 'axo')}
-              items={[{ id: 'plan', label: st.view.plan }, { id: 'axo', label: st.view.axo }]} />
-            {view === 'axo' ? (
-              <ToggleButtonGroup label={st.view.style} size="sm" value={[drawing]} onChange={(v) => v[0] && setDrawing(v[0] as 'lines' | 'render')}
-                items={[{ id: 'lines', label: st.view.lines }, { id: 'render', label: st.view.render }]} />
-            ) : null}
-          </div>
-          {view === 'plan' ? <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} /> : (
-            <figure className={s.axo}>
-              <IsoView config={config} geometry={geometry} stage={drawing === 'lines' ? 2 : 4}
-                label={st.view.axoLabel(geometry.runs.map((r) => `${st.runNames[r.role]} ${formatLength(r.length, units)}`).join(', '))} />
-              <figcaption className={s.note}>{st.view.axoNote}</figcaption>
-            </figure>
-          )}
-          <InlineAlert status={statusAlert} title={st.status[status]}>{st.statusNote}</InlineAlert>
-        </div>
-
         <div className={s.panel}>
-          <StepSection id={id} title={st.stepHeadings[id]}>
+          <p className={s.big} aria-hidden="true">{String(step + 1).padStart(2, '0')}</p>
+          <StepSection id={id} title={st.steps[id]} info={stepInfo(id, t) ? (
+            <InfoTip label={st.info.step(st.steps[id])} title={st.steps[id]} closeLabel={st.estimate.close}>{stepInfo(id, t)}</InfoTip>
+          ) : undefined}>
+            {status !== 'pending-review' || id === 'review' ? <InlineAlert status={statusAlert}>{st.status[status]}</InlineAlert> : null}
             {View ? <View {...stepProps} /> : (
               <div className={s.stepBody}>
                 <h3 className={s.subTitle}>{st.review.findingsTitle}</h3>
@@ -147,30 +150,54 @@ export function StudioPage() {
               </div>
             )}
           </StepSection>
+        </div>
 
-          <div className={s.stepNav}>
-            {step > 0 ? <Button variant="secondary" onClick={() => setStep(step - 1)}>{st.nav.back}</Button> : <span />}
-            {step < STEPS.length - 1 ? (
-              <Button onClick={() => setStep(step + 1)}>{step === STEPS.length - 2 ? st.nav.toReview : st.nav.next}</Button>
-            ) : null}
+        <div className={s.canvas}>
+          <div className={s.viewBar}>
+            <ToggleButtonGroup label={st.view.label} size="sm" value={[view]} disallowEmptySelection onChange={(v) => v[0] && setView(v[0] as 'plan' | 'axo')}
+              items={[{ id: 'plan', label: st.view.plan }, { id: 'axo', label: st.view.axo }]} />
           </div>
+          <div className={s.canvasBody}>
+            {view === 'plan' ? <PlanView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} /> : (
+              // WebGL model; the SVG axonometric is the fallback where WebGL is not available.
+              <ModelView config={config} geometry={geometry} units={units} blockedRuns={blockedRuns} photo={photoForLayout(config.layout)} fill
+                stage={modelStage} onStageChange={setModelStage} fallback={
+                <figure className={s.axo}>
+                  <IsoView config={config} geometry={geometry} stage={4}
+                    label={st.view.axoLabel(geometry.runs.map((r) => `${st.runNames[r.role]} ${formatLength(r.length, units)}`).join(', '))} />
+                  <figcaption className={s.note}>{st.view.axoNote}</figcaption>
+                </figure>
+              } />
+            )}
+          </div>
+        </div>
+      </div>
 
+      <footer className={s.bottom}>
+        <ol className={s.segments} aria-hidden="true">
+          {STEPS.map((x, i) => <li key={x} className={i <= step ? s.segOn : ''}><span className={s.segBar} /></li>)}
+        </ol>
+        <div className={s.bottomRow}>
+          <div className={s.stepper}>
+            <Stepper label={st.stepsLabel} current={step} onStepSelect={setStep}
+              steps={STEPS.map((x) => ({ id: x, label: st.steps[x] }))} />
+          </div>
           <aside className={s.estimateBar} aria-label={st.estimate.title}>
-            <div>
+            <div className={s.estimateText}>
               <p className={s.estimateTitle}>{st.estimate.preliminary}</p>
               <p className={s.note}>{summary}</p>
             </div>
-            <div className={s.barActions}>
-              <Button variant="secondary" size="sm" onClick={() => setEstimateOpen(true)}>{st.estimate.view}</Button>
+            <Button variant="secondary" size="sm" onClick={() => setEstimateOpen(true)}>{st.estimate.view}</Button>
+            <p className={s.counter} aria-hidden="true">{t.home.build.counter(step + 1, STEPS.length)}</p>
+            <div className={s.stepNav}>
+              <Button variant="secondary" size="sm" aria-label={st.nav.back} disabled={step === 0} onClick={() => setStep(step - 1)}><Icon icon={ArrowLeft} size="sm" /></Button>
               {step < STEPS.length - 1 ? (
-                <span className={s.mobileOnly}>
-                  <Button size="sm" onClick={() => setStep(step + 1)}>{step === STEPS.length - 2 ? st.nav.toReview : st.nav.next}</Button>
-                </span>
+                <Button size="sm" onClick={() => setStep(step + 1)}>{st.steps[STEPS[step + 1]]} <Icon icon={ArrowRight} size="sm" /></Button>
               ) : null}
             </div>
           </aside>
         </div>
-      </div>
+      </footer>
 
       <Dialog open={estimateOpen} onOpenChange={setEstimateOpen} title={st.estimate.preliminary} closeLabel={st.estimate.close}
         variant={window.matchMedia?.('(max-width: 767.98px)').matches ? 'sheet' : 'center'}>

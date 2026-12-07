@@ -29,7 +29,18 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-24 | ✅ Shipped in ArkansDS e952e1c: `Image` (@arkansds/react/image). Image / Figure component (aspect ratio, `srcset`, caption slot, loading placeholder) | Real project photos on home and future Projects page | Hero and gallery use `Image`; the process crossfade keeps a decorative native img |
 | DSR-23 | ✅ Shipped in ArkansDS 626693c: `sideEffects`, lazy Toast queue, per-component subpaths | Home entry chunk went from 196.4 KB to 127.7 KB gzip (−35%) with the studio lazy-loaded | — |
 | DSR-22 | Drafting-grid / blueprint surface and motion tokens for scroll-linked reveals | Home build sequence, hero figure | Local CSS gradients from `--ark-color-border-default`; motion uses `--ark-motion-*` |
+| DSR-25 | Icon-only Button (icon prop with required label) | 3D camera buttons (zoom, rotate, reset) | `Button` with an `Icon` child and `aria-label`, wrapped in `Tooltip` |
+| DSR-26 | Viewport / media frame pattern for canvases (aspect ratio, overlay labels, figure badge) | 3D model, future photo viewers | `ModelView.module.css` with `--ark-` tokens |
+| DSR-27 | Visualization tokens: line, grid, dimension and utility colors for drawings (today mapped onto text/border/status roles) | 2D plan and 3D model | `useThemeTokens.ts` reads `text.primary`, `border.default`, `text.warning/info/success` |
+| DSR-28 | Slider (still open from DSR-12) for a scrubbed build sequence | 3D build sequence | `ToggleButtonGroup` of six stages |
+| DSR-29 | Hotspot / marker button (round, over media, pressed state, 24px+ target) | Item nodes on the 3D model | Native `<button>` styled with `--ark-` tokens in `ModelView.module.css` |
+| DSR-30 | Callout / annotation pattern (leader line + card anchored to a point) | Item details on the 3D model | Local CSS card on `bg.overlay` with a leader line |
+| DSR-31 | Scoped theme helper (`applyTheme` on a subtree with a fixed color scheme) | Dark blueprint stage inside light pages | `useThemeTokens` copies `<html>` theme attributes onto the stage with `data-color-scheme="dark"` |
+| DSR-32 | Full-bleed media background (cover image behind content, with a token scrim for text contrast) | Home hero and closing over real SKD photos | `<img>` with `object-fit: cover` and a `color-mix` scrim from `--ark-color-bg-canvas`, section forced to the dark scheme with `useThemeTokens` |
+| DSR-33 | Scroll-linked progress / stepper for full-screen stories (segmented bar, continuous fill) | "From line to kitchen" pinned story | Decorative segments filled from a CSS variable; navigation through `Button` prev/next |
+| DSR-34 | Toggletip (info icon that opens a short note on press) and dismissible InlineAlert | Site-wide info rule: helper text behind an info icon, first-visit notes | `InfoTip` composes `Popover` + icon-only `Button`; `FirstVisitNote` puts a "Got it" `Button` inside `InlineAlert` and remembers it in localStorage (`src/layout/InfoTip.tsx`) |
+| DSR-35 | File upload (photos of the space) | Book a Visit: optional site photos (spec §08) | Not offered yet; the consultant takes photos on site |
 
-Home uses `LinkButton` and `Link` only (Card dropped in the minimal redesign). Available for Phase 2: `Stepper`, `TileGroup`,
+Home uses `LinkButton` and `Link` only (Card dropped in the minimal redesign). Available for Phase 2: `Stepper`, `TileGroup`, The 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Button`, `Icon`.
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,
 `Popover`, `Tooltip`, `Menu`, `Toast`.

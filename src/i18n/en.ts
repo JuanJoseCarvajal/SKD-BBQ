@@ -1,5 +1,7 @@
 import type { FamilyId, LayoutId, StageId } from '../domain/catalog.ts';
+import { modelEn } from './model.en.ts';
 import { studioEn } from './studio.en.ts';
+import { bookEn } from './book.en.ts';
 
 /** US English (primary). Copy rule: no prices, reviews, certifications, partnerships or metrics until SKD verifies them. */
 export const en = {
@@ -21,7 +23,7 @@ export const en = {
     myProject: 'My Project',
   },
   cta: { design: 'Design My Kitchen', book: 'Book a Site Visit', myProject: 'My Project' },
-  prefs: { switchLanguage: 'Español', switchLanguageLabel: 'Ver el sitio en español', theme: { system: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' } },
+  prefs: { theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' } },
   home: {
     eyebrow: 'Outdoor kitchens & BBQ islands, designed and built by SKD',
     title: 'Imagine it. Design it. Build it. Enjoy it.',
@@ -31,22 +33,35 @@ export const en = {
     quickStart: 'What are you planning?',
     heroFigure3d: 'Illustration of an L-shaped outdoor kitchen, drawn by the Kitchen Design Studio from a sample design.',
     build: {
-      eyebrow: 'How it works',
-      title: 'Four steps, from a line on your patio to your first cookout',
-      lead: 'Scroll to follow one sample kitchen from first line to finished drawing.',
-      figLabel: (n: number, name: string) => `${String(n).padStart(2, '0')} · ${name}`,
-      steps: [
-        { name: 'Lines', title: 'Imagine it', body: 'Pick the layout closest to your patio and trace the space your kitchen can use. No account needed.' },
-        { name: 'Design', title: 'Design it', body: 'Place the grill, refrigeration and storage, choose finishes and watch an itemized estimate take shape.' },
-        { name: 'Render', title: 'Build it', body: 'An SKD consultant confirms every measurement on site. Gas, electrical and structural details are reviewed by a professional before construction.' },
-        { name: 'Finished', title: 'Enjoy it', body: 'Cook, host and spend the evening outside, in a kitchen built for your space.' },
-      ],
+      eyebrow: 'From line to kitchen',
+      title: 'Watch a kitchen build itself, line by line',
+      lead: 'Six figures, from the first line on your patio to the finished kitchen. Each one is paired with a real SKD build at the same stage.',
+      sample: 'Sample design: L-shaped Signature kitchen, drawn to scale by the Kitchen Design Studio. Planning model, not a construction drawing.',
       cta: 'Start my design',
-      progress: 'Progress',
+      scrollHint: 'Scroll to build the kitchen',
+      prev: 'Previous stage',
+      next: 'Next stage',
+      counter: (n: number, total: number) => `${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
+      realBuild: 'Real SKD build',
+      linesOnly: 'Every SKD kitchen starts here: a few lines measured on your patio.',
     },
-    projectsLead: 'Recent kitchens built by SKD in South Florida.',
+    hero: {
+      fig: 'Fig. 00',
+      noPhoto: 'Drawn by the Kitchen Design Studio',
+      photoCaption: 'Real SKD project',
+      scroll: 'Scroll to explore',
+    },
+    walk: {
+      eyebrow: 'Built by SKD',
+      label: 'Project photos',
+      prev: 'Previous photo',
+      next: 'Next photo',
+      counter: (n: number, total: number) => `${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
+      source: 'View the original post',
+    },
+    projectsLead: 'Kitchens SKD has built, from the first steel frame to the finished stone.',
     projectsCaption: (place: string | undefined, date: string | undefined) => [place, date].filter(Boolean).join(' · '),
-    projectsPhotoNote: 'Real SKD projects. Photos lightly retouched for the web (crop, colour and sharpness only).',
+    projectsPhotoNote: 'Real SKD projects. Photos retouched for the web (crop, light, colour and sharpness only; nothing added or removed).',
     layoutsShort: 'Or start from a layout',
     safetyNote: 'Every design is checked against appliance specifications. Gas, electrical and structural details are always reviewed by a professional before construction.',
     stagesTitle: 'From idea to your first cookout',
@@ -87,6 +102,8 @@ export const en = {
     closingBody: 'Start designing online, or book a visit and let our team measure and advise on site.',
   },
   studio: studioEn,
+  book: bookEn,
+  model: modelEn,
   placeholder: {
     comingSoon: 'This section is being built.',
     backHome: 'Back to home',
