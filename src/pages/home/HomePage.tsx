@@ -24,19 +24,6 @@ function formatMonth(iso: string | undefined, locale: string) {
   return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(new Date(iso));
 }
 
-/** Publishes the sticky site header's height as --skd-header-h, so full-screen sections fit below it. */
-function useHeaderHeight() {
-  useEffect(() => {
-    const header = document.querySelector('header');
-    if (!header) return;
-    const set = () => document.documentElement.style.setProperty('--skd-header-h', `${header.getBoundingClientRect().height}px`);
-    set();
-    const ro = new ResizeObserver(set);
-    ro.observe(header);
-    return () => { ro.disconnect(); document.documentElement.style.removeProperty('--skd-header-h'); };
-  }, []);
-}
-
 /**
  * Home: full-screen chapters in the editorial rhythm studied on madegood.space (adapted to ArkansDS and SKD,
  * not copied). Hero over a real SKD kitchen, the scroll-pinned line-to-kitchen story, a horizontal walk-through of
@@ -47,7 +34,6 @@ export function HomePage() {
   const { t, locale } = useI18n();
   const h = t.home;
   const lang = locale === 'es' ? 'es' : 'en';
-  useHeaderHeight();
   const heroRef = useRef<HTMLElement>(null);
   const closingRef = useRef<HTMLElement>(null);
   useThemeTokens(heroRef, 'dark');

@@ -56,9 +56,11 @@ interface Props {
   photo?: ProjectPhoto | null;
   /** Fills its parent with no frame, badge, progress or caption: the page around it draws those (home story). */
   bare?: boolean;
+  /** Fills its parent's height (full-screen studio): the viewport grows, the controls stay below it. */
+  fill?: boolean;
 }
 
-export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, autoRotate, className, photo = null, bare = false }: Props) {
+export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, autoRotate, className, photo = null, bare = false, fill = false }: Props) {
   const { t, locale } = useI18n();
   const m = t.model;
   const st = t.studio;
@@ -108,7 +110,8 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
 
   // Render → photo: the last step can swap the render for a real SKD project photo. Without one, the render stays.
   const image = photo;
-  const [finish, setFinish] = useState<'render' | 'image'>('image');
+  // Starts on the render of the visitor's own design; the real project photo is one tap away.
+  const [finish, setFinish] = useState<'render' | 'image'>('render');
   const showImage = !!image && k === BUILD_STAGES.length - 1 && finish === 'image';
 
   useEffect(() => { if (showImage) setSelected(null); }, [showImage]);
@@ -147,7 +150,7 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
   );
 
   return (
-    <figure className={`${s.figure} ${bare ? s.bare : ''} ${className ?? ''}`}>
+    <figure className={`${s.figure} ${bare ? s.bare : ''} ${fill ? s.fill : ''} ${className ?? ''}`}>
       <div ref={viewportRef} className={`${s.viewport} ${interactive ? s.viewportInteractive : ''}`} role="group" aria-label={m.label(layoutName, stageName)}
         onKeyDown={(e) => { if (e.key === 'Escape' && selected != null) { setSelected(null); e.stopPropagation(); } }}>
         <div className={s.canvas} role="img" aria-label={m.label(layoutName, stageName)}>{canvas}</div>
@@ -248,7 +251,7 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
               ))}
             </ul>
           ) : null}
-          <p className={s.note}>{hotspotsOn ? m.howTo : m.howToEarly}</p>
+          <p className={`${s.note} ${s.howTo}`}>{hotspotsOn ? m.howTo : m.howToEarly}</p>
         </>
       ) : null}
       {bare ? null : <figcaption className={s.note}>{m.disclaimer}</figcaption>}

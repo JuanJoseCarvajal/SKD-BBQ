@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { Button, Icon, Link, LinkButton, Tooltip } from '@arkansds/react';
 import { Moon, Sun } from 'lucide-react';
@@ -12,9 +13,20 @@ export function SiteHeader({ colorScheme, onColorScheme }: { colorScheme: ColorS
   const { t } = useI18n();
   const dark = colorScheme === 'dark';
   const themeLabel = dark ? t.prefs.theme.toLight : t.prefs.theme.toDark;
+  // Publishes the sticky header's height as --skd-header-h, so full-screen pages (home, studio) fit below it.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--skd-header-h', `${el.getBoundingClientRect().height}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const primaryNav = [ROUTES.designer, ROUTES.projects, ROUTES.layouts, ROUTES.howItWorks];
   return (
-    <header className={s.header}>
+    <header ref={ref} className={s.header}>
       <div className={s.inner}>
         <RouterLink to="/" className={s.logoLink} aria-label={`${t.brand}, home`}>
           <img src={logo} alt="" className={s.logo} width={56} height={52} />

@@ -22,6 +22,14 @@
 .viewportInteractive { touch-action: none; /* the canvas owns drag and pinch */ }
 /* Bare: the stage fills its parent (home story); the page draws the frame. */
 .bare { height: 100%; }
+/* Fill: the viewport takes the height left by the controls (full-screen studio). */
+.fill { height: 100%; min-height: 0; }
+.fill .viewport { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 200px; }
+.fill { gap: var(--ark-space-2); }
+/* In the full-screen studio the step text is already on screen: keep the live stage text for screen readers only. */
+/* Small screens: the wizard step drives the build, and pinch zooms, so the stage row and zoom buttons step aside. */
+@media (max-width: 1023.98px) { .fill .sequence, .fill .cameraButtons { display: none; } }
+.fill .stageBody, .fill .howTo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bare .viewport { aspect-ratio: auto; height: 100%; max-height: none; min-height: 0; border: 0; border-radius: 0; background: transparent; }
 .canvas { position: absolute; inset: 0; }
 .canvas canvas { display: block; }
@@ -171,3 +179,4 @@
 .water { color: var(--ark-color-text-success); }
 
 .note { margin: 0; font-size: var(--ark-font-size-xs); color: var(--ark-color-text-secondary); line-height: var(--ark-font-line-height-body); }
+.howTo {}
