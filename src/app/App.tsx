@@ -7,6 +7,7 @@ import { SiteFooter } from '../layout/SiteFooter.tsx';
 import { HomePage } from '../pages/home/HomePage.tsx';
 import { PlaceholderPage } from '../pages/PlaceholderPage.tsx';
 // The studio pulls in the heavier ArkansDS overlays (Select, Dialog, Toast): load it only on /design.
+const BookPage = lazy(() => import('../pages/book/BookPage.tsx').then((m) => ({ default: m.BookPage })));
 const StudioPage = lazy(() => import('../studio/StudioPage.tsx').then((m) => ({ default: m.StudioPage })));
 import { ROUTES } from './routes.ts';
 import { applySkdTheme, storedColorScheme, type ColorSchemeChoice } from './theme.ts';
@@ -27,7 +28,8 @@ export function App() {
         <Routes>
           <Route index element={<HomePage />} />
           <Route path={ROUTES.designer.path} element={<Suspense fallback={null}><StudioPage /></Suspense>} />
-          {Object.values(ROUTES).filter((r) => r !== ROUTES.designer).map((r) => <Route key={r.path} path={r.path} element={<PlaceholderPage route={r} />} />)}
+          <Route path={ROUTES.book.path} element={<Suspense fallback={null}><BookPage /></Suspense>} />
+          {Object.values(ROUTES).filter((r) => r !== ROUTES.designer && r !== ROUTES.book).map((r) => <Route key={r.path} path={r.path} element={<PlaceholderPage route={r} />} />)}
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

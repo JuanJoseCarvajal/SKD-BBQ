@@ -37,4 +37,5 @@ Minimal copy never removes content-integrity or safety meaning (CLAUDE.md): "pen
 ## 5. Applied
 
 - Studio (2026-12-07): intro removed; step titles are the step names; all field hints and the measuring note moved into each step's info icon; layout tiles show name and plan only, descriptions in the Layout info icon; status shown only when it needs action (always on Review); toolbar labels shortened; "Next" names the next step; first-visit note under the title.
+- Book a Visit (2026-12-07): same frame as the studio; one step name per screen with its info icon; first-visit note under the title.
 - Home: titles already short; chapter leads kept as the home is the overview. Re-check new sections against this file.

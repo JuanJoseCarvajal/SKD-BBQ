@@ -1,6 +1,7 @@
 import type { FamilyId, LayoutId, StageId } from '../domain/catalog.ts';
 import { modelEn } from './model.en.ts';
 import { studioEn } from './studio.en.ts';
+import { bookEn } from './book.en.ts';
 
 /** US English (primary). Copy rule: no prices, reviews, certifications, partnerships or metrics until SKD verifies them. */
 export const en = {
@@ -101,6 +102,7 @@ export const en = {
     closingBody: 'Start designing online, or book a visit and let our team measure and advise on site.',
   },
   studio: studioEn,
+  book: bookEn,
   model: modelEn,
   placeholder: {
     comingSoon: 'This section is being built.',
