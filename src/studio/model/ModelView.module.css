@@ -18,8 +18,11 @@
   color: var(--ark-color-text-primary);
   border: var(--ark-border-width-default) solid var(--ark-color-border-strong);
   border-radius: var(--ark-radius-md);
-  touch-action: none; /* the canvas owns drag and pinch */
 }
+.viewportInteractive { touch-action: none; /* the canvas owns drag and pinch */ }
+/* Bare: the stage fills its parent (home story); the page draws the frame. */
+.bare { height: 100%; }
+.bare .viewport { aspect-ratio: auto; height: 100%; max-height: none; min-height: 0; border: 0; border-radius: 0; background: transparent; }
 .canvas { position: absolute; inset: 0; }
 .canvas canvas { display: block; }
 /* HUD frame: corner brackets drawn from the accent token. */

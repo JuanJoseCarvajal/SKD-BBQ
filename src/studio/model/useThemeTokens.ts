@@ -19,7 +19,7 @@ const COLOR_TOKENS = {
 } as const;
 
 export type ThemeColors = Record<keyof typeof COLOR_TOKENS, string>;
-export interface ThemeTokens { colors: ThemeColors; durationMs: number; reducedMotion: boolean }
+export interface ThemeTokens { colors: ThemeColors; durationMs: number; reducedMotion: boolean; dark: boolean }
 
 const THEME_ATTRS = ['data-brand', 'data-color-scheme', 'data-contrast', 'data-density'] as const;
 
@@ -34,15 +34,16 @@ function read(el: Element): ThemeTokens {
   const raw = css.getPropertyValue('--ark-motion-duration-slow').trim();
   const ms = raw.endsWith('ms') ? parseFloat(raw) : raw.endsWith('s') ? parseFloat(raw) * 1000 : 300;
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  return { colors, durationMs: Number.isFinite(ms) ? ms : 300, reducedMotion };
+  const dark = (el.getAttribute('data-color-scheme') ?? document.documentElement.getAttribute('data-color-scheme')) === 'dark';
+  return { colors, durationMs: Number.isFinite(ms) ? ms : 300, reducedMotion, dark };
 }
 
 /**
- * Gives `ref`'s element the page theme (brand, contrast, density) in a fixed color scheme, the same attributes
- * ArkansDS `applyTheme` sets on <html>, and returns its tokens. The 3D stage is always drawn on the dark scheme:
- * a "blueprint at night" surface where glowing nodes and lines read best, in light and dark pages alike.
+ * Gives `ref`'s element the page theme (brand, contrast, density), the same attributes ArkansDS `applyTheme` sets on
+ * <html>, and returns its tokens. `colorScheme: 'page'` (default) follows the page's light or dark scheme, so the
+ * stage reads as ink on paper in light mode and as a blueprint at night in dark mode; a fixed value forces one.
  */
-export function useThemeTokens(ref: RefObject<HTMLElement | null>, colorScheme: 'dark' | 'light' = 'dark'): ThemeTokens {
+export function useThemeTokens(ref: RefObject<HTMLElement | null>, colorScheme: 'page' | 'dark' | 'light' = 'page'): ThemeTokens {
   const [tokens, setTokens] = useState<ThemeTokens>(() => read(document.documentElement));
   useEffect(() => {
     const root = document.documentElement;
@@ -50,7 +51,7 @@ export function useThemeTokens(ref: RefObject<HTMLElement | null>, colorScheme: 
       const el = ref.current;
       if (el) {
         for (const a of THEME_ATTRS) {
-          const v = a === 'data-color-scheme' ? colorScheme : root.getAttribute(a);
+          const v = a === 'data-color-scheme' && colorScheme !== 'page' ? colorScheme : root.getAttribute(a);
           if (v) el.setAttribute(a, v);
         }
       }

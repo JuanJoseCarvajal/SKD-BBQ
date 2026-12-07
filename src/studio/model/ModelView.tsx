@@ -54,14 +54,16 @@ interface Props {
   className?: string;
   /** Real SKD project photo shown at the finished stage. Only real, SKD-built work (see assets/projects/photos.ts). */
   photo?: ProjectPhoto | null;
+  /** Fills its parent with no frame, badge, progress or caption: the page around it draws those (home story). */
+  bare?: boolean;
 }
 
-export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, autoRotate, className, photo = null }: Props) {
+export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, autoRotate, className, photo = null, bare = false }: Props) {
   const { t, locale } = useI18n();
   const m = t.model;
   const st = t.studio;
   const viewportRef = useRef<HTMLDivElement>(null);
-  const tokens = useThemeTokens(viewportRef, 'dark');
+  const tokens = useThemeTokens(viewportRef);
   const [ownStage, setOwnStage] = useState<BuildStage>('finished');
   const stage = stageProp ?? ownStage;
   const setStage = (x: BuildStage) => { setOwnStage(x); onStageChange?.(x); };
@@ -132,7 +134,7 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
       <Suspense fallback={<p className={s.fallback}>{m.loading}</p>}>
         <KitchenCanvas scene={scene} stage={stage} view={view} frameKey={frameKey} showDimensions={showDims} blockedRuns={blockedRuns}
           selected={selected} onSelect={hotspotsOn ? setSelected : () => {}} colors={tokens.colors} materials={materials}
-          durationMs={tokens.durationMs} reducedMotion={tokens.reducedMotion} autoRotate={!!autoRotate && onScreen && selected == null}
+          durationMs={tokens.durationMs} reducedMotion={tokens.reducedMotion} dark={tokens.dark} orbit={interactive} autoRotate={!!autoRotate && onScreen && selected == null}
           cameraApi={cameraApi} anchors={anchors} anchorRefs={anchorRefs} />
       </Suspense>
     </WebGLBoundary>
@@ -145,11 +147,11 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
   );
 
   return (
-    <figure className={`${s.figure} ${className ?? ''}`}>
-      <div ref={viewportRef} className={s.viewport} role="group" aria-label={m.label(layoutName, stageName)}
+    <figure className={`${s.figure} ${bare ? s.bare : ''} ${className ?? ''}`}>
+      <div ref={viewportRef} className={`${s.viewport} ${interactive ? s.viewportInteractive : ''}`} role="group" aria-label={m.label(layoutName, stageName)}
         onKeyDown={(e) => { if (e.key === 'Escape' && selected != null) { setSelected(null); e.stopPropagation(); } }}>
         <div className={s.canvas} role="img" aria-label={m.label(layoutName, stageName)}>{canvas}</div>
-        <div className={s.hud} aria-hidden="true" />
+        {bare ? null : <div className={s.hud} aria-hidden="true" />}
         <div className={s.anchors} aria-hidden="true">
           {labels.map((l) => (
             <div key={l.id} ref={setRef(l.id)} className={s.anchor}>
@@ -189,18 +191,18 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
         {image ? (
           <figure className={`${s.photo} ${showImage ? s.photoOn : ''}`} aria-hidden={!showImage}>
             <img src={image.src} srcSet={image.srcSet} sizes="(min-width: 1024px) 60vw, 100vw" width={image.width} height={image.height}
-              alt={showImage ? image.alt : ''} loading="lazy" />
+              alt={showImage ? image.alt[locale === 'es' ? 'es' : 'en'] : ''} loading="lazy" />
             <figcaption className={s.photoBadge}>
               {[m.image.projectPhoto, image.place].filter(Boolean).join(' · ')}
             </figcaption>
           </figure>
         ) : null}
-        <p className={s.fig} aria-hidden="true">
+        {bare ? null : <><p className={s.fig} aria-hidden="true">
           <span className={s.figNum}>{m.fig(k + 1)}</span> {stageName}
         </p>
         <ol className={s.progress} aria-hidden="true">
           {BUILD_STAGES.map((x, i) => <li key={x} className={i <= k ? s.progressOn : ''} />)}
-        </ol>
+        </ol></>}
       </div>
 
       {interactive ? (
@@ -249,7 +251,7 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
           <p className={s.note}>{hotspotsOn ? m.howTo : m.howToEarly}</p>
         </>
       ) : null}
-      <figcaption className={s.note}>{m.disclaimer}</figcaption>
+      {bare ? null : <figcaption className={s.note}>{m.disclaimer}</figcaption>}
     </figure>
   );
 }

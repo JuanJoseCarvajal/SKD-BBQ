@@ -36,6 +36,8 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-29 | Hotspot / marker button (round, over media, pressed state, 24px+ target) | Item nodes on the 3D model | Native `<button>` styled with `--ark-` tokens in `ModelView.module.css` |
 | DSR-30 | Callout / annotation pattern (leader line + card anchored to a point) | Item details on the 3D model | Local CSS card on `bg.overlay` with a leader line |
 | DSR-31 | Scoped theme helper (`applyTheme` on a subtree with a fixed color scheme) | Dark blueprint stage inside light pages | `useThemeTokens` copies `<html>` theme attributes onto the stage with `data-color-scheme="dark"` |
+| DSR-32 | Full-bleed media background (cover image behind content, with a token scrim for text contrast) | Home hero and closing over real SKD photos | `<img>` with `object-fit: cover` and a `color-mix` scrim from `--ark-color-bg-canvas`, section forced to the dark scheme with `useThemeTokens` |
+| DSR-33 | Scroll-linked progress / stepper for full-screen stories (segmented bar, continuous fill) | "From line to kitchen" pinned story | Decorative segments filled from a CSS variable; navigation through `Button` prev/next |
 
 Home uses `LinkButton` and `Link` only (Card dropped in the minimal redesign). Available for Phase 2: `Stepper`, `TileGroup`, The 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Button`, `Icon`.
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,

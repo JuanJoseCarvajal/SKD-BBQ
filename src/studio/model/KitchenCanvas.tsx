@@ -6,7 +6,7 @@
  * as the build advances; utility lines carry moving particles. Line-to-render: between "surfaces" and "finished" the
  * lines give way to shaded, environment-lit surfaces.
  */
-import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -37,12 +37,18 @@ export interface KitchenCanvasProps {
   materials: { countertop: PreviewMaterial; cladding: PreviewMaterial };
   durationMs: number;
   reducedMotion: boolean;
+  /** Dark scheme: glows add light. Light scheme: glows are drawn as ink (normal blending), or they would vanish on paper. */
+  dark?: boolean;
+  /** Drag to orbit and wheel to zoom. Off for the scroll-driven home story. */
+  orbit?: boolean;
   /** Slow turntable (home story), paused while the user drags and under reduced motion. */
   autoRotate?: boolean;
   cameraApi: MutableRefObject<CameraApi | null>;
   anchors: Anchor[];
   anchorRefs: MutableRefObject<Map<string, HTMLElement>>;
 }
+
+const GlowBlending = createContext<THREE.Blending>(THREE.AdditiveBlending);
 
 /** Shared animation state, read by every element each frame (no React re-render per frame). */
 interface Anim { progress: number; target: number; time: number }
@@ -194,8 +200,9 @@ function NodeCloud({ nodes, color, size, glow, anim, pulse, fadeOnRender, reduce
     return g;
   }, [nodes]);
   const core = useMemo(() => new THREE.PointsMaterial({ color, size, map: dot(), transparent: true, depthWrite: false, sizeAttenuation: false, opacity: 0 }), [color, size]);
+  const blending = useContext(GlowBlending);
   const halo = useMemo(() => new THREE.PointsMaterial({ color, size: size * glow, map: dot(), transparent: true, depthWrite: false, sizeAttenuation: false,
-    blending: THREE.AdditiveBlending, opacity: 0 }), [color, size, glow]);
+    blending, opacity: 0 }), [color, size, glow, blending]);
   useEffect(() => () => { geometry.dispose(); core.dispose(); halo.dispose(); }, [geometry, core, halo]);
   const stage = nodes[0]?.stage ?? 'footprint';
   useFrame(() => {
@@ -227,8 +234,9 @@ function Flow({ points, color, anim, reducedMotion }: { points: Vec3[]; color: s
     g.setAttribute('position', new THREE.Float32BufferAttribute(new Array(COUNT * 3).fill(0), 3));
     return g;
   }, []);
+  const blending = useContext(GlowBlending);
   const material = useMemo(() => new THREE.PointsMaterial({ color, size: 9, map: dot(), transparent: true, depthWrite: false, sizeAttenuation: false,
-    blending: THREE.AdditiveBlending, opacity: 0 }), [color]);
+    blending, opacity: 0 }), [color, blending]);
   useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
   const tmp = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {
@@ -255,6 +263,7 @@ function ScanPlane({ scene, color, anim }: { scene: KitchenScene; color: string;
   const d = max[2] - min[2] + 24;
   const mesh = useRef<THREE.Mesh>(null);
   const mat = useRef<THREE.MeshBasicMaterial>(null);
+  const blending = useContext(GlowBlending);
   useFrame(() => {
     const t = alphaFor(anim.current, 'structure');
     const active = t > 0.001 && t < 0.999;
@@ -267,21 +276,29 @@ function ScanPlane({ scene, color, anim }: { scene: KitchenScene; color: string;
   return (
     <mesh ref={mesh} rotation={[-Math.PI / 2, 0, 0]} position={[(min[0] + max[0]) / 2, 0, (min[2] + max[2]) / 2]} renderOrder={1}>
       <planeGeometry args={[w, d]} />
-      <meshBasicMaterial ref={mat} color={color} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+      <meshBasicMaterial ref={mat} color={color} transparent opacity={0} depthWrite={false} blending={blending} side={THREE.DoubleSide} />
     </mesh>
   );
 }
 
 // ---------------------------------------------------------------- camera rig
 
-function Rig({ scene, view, frameKey, durationMs, reducedMotion, autoRotate, cameraApi, anim, anchors, anchorRefs }: Pick<
-  KitchenCanvasProps, 'scene' | 'view' | 'frameKey' | 'durationMs' | 'reducedMotion' | 'autoRotate' | 'cameraApi' | 'anchors' | 'anchorRefs'
+function Rig({ scene, view, frameKey, durationMs, reducedMotion, autoRotate, cameraApi, anim, anchors, anchorRefs, orbit = true }: Pick<
+  KitchenCanvasProps, 'scene' | 'view' | 'frameKey' | 'durationMs' | 'reducedMotion' | 'autoRotate' | 'cameraApi' | 'anchors' | 'anchorRefs' | 'orbit'
 > & { anim: MutableRefObject<Anim> }) {
   const { camera, gl, size, invalidate } = useThree();
   const controls = useMemo(() => new OrbitControls(camera, gl.domElement), [camera, gl]);
   const tween = useRef<{ from: THREE.Vector3; to: THREE.Vector3; tFrom: THREE.Vector3; tTo: THREE.Vector3; start: number; ms: number } | null>(null);
   const v = useMemo(() => new THREE.Vector3(), []);
   const clock = useRef(performance.now());
+
+  // Without orbit (scroll-driven story) the page keeps the touch gestures, so a swipe over the model still scrolls.
+  useEffect(() => {
+    controls.enableRotate = orbit;
+    controls.enableZoom = orbit;
+    controls.enablePan = orbit;
+    gl.domElement.style.touchAction = orbit ? 'none' : 'pan-y';
+  }, [controls, gl, orbit]);
 
   useEffect(() => {
     controls.enableDamping = !reducedMotion;
@@ -490,7 +507,9 @@ export default function KitchenCanvas(p: KitchenCanvasProps) {
   return (
     <Canvas frameloop="demand" shadows={{ type: THREE.PCFShadowMap }} dpr={[1, 2]} camera={{ fov: 38, near: 1, far: 20000, position: [300, 300, 300] }}
       onPointerMissed={() => p.onSelect(null)} gl={{ antialias: true }}>
-      <SceneContent {...p} />
+      <GlowBlending.Provider value={p.dark === false ? THREE.NormalBlending : THREE.AdditiveBlending}>
+        <SceneContent {...p} />
+      </GlowBlending.Provider>
     </Canvas>
   );
 }
