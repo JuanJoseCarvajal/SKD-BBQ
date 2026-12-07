@@ -10,6 +10,7 @@ export const modelEn = {
   hotspots: 'Items in your design',
   dimensions: 'Show dimensions',
   stagesLabel: 'Build sequence',
+  modes: { label: 'Model view', footprint: 'Lines', equipment: 'Structure', finished: 'Render' },
   play: 'Play the build',
   stop: 'Stop',
   fig: (n: number) => `Fig. ${String(n).padStart(2, '0')}`,
@@ -35,5 +36,6 @@ export const modelEn = {
     photo: 'Real project',
     projectPhoto: 'Real SKD project',
   },
+  disclaimerShort: 'Illustrative model. Planning values, not construction drawings.',
   disclaimer: 'Illustrative model drawn to scale from your dimensions. Heights, equipment shapes, colors and utility routes are planning values, not construction drawings.',
 };

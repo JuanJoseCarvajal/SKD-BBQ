@@ -180,3 +180,4 @@
 
 .note { margin: 0; font-size: var(--ark-font-size-xs); color: var(--ark-color-text-secondary); line-height: var(--ark-font-line-height-body); }
 .howTo {}
+.fill .fig, .fill .progress { display: none; }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { InlineAlert, NumberField, RadioGroup, Select, TileGroup, ToggleButtonGroup } from '@arkansds/react';
+import { NumberField, RadioGroup, Select, TileGroup, ToggleButtonGroup } from '@arkansds/react';
 import { FAMILY_IDS, LAYOUT_IDS, type FamilyId, type LayoutId } from '../domain/catalog.ts';
 import {
   CLADDINGS, COUNTERTOPS, FUELS, LIMITS, RUN_ROLES, TONES, createConfiguration, withModules,
@@ -9,6 +9,8 @@ import { GRILL_SIZES, MODULE_TYPES, MODULES, type GrillSize, type ModuleGroup, t
 import { useI18n } from '../i18n/I18nProvider.tsx';
 import { LayoutPlan } from '../pages/home/LayoutPlan.tsx';
 import { IN_TO_CM, capitalize, type Units } from './format.ts';
+import { InfoHeading } from '../layout/InfoTip.tsx';
+import type { Dictionary } from '../i18n/en.ts';
 import s from './Studio.module.css';
 
 export interface StepProps {
@@ -34,13 +36,13 @@ export function LayoutStep({ config, update, setLayout }: StepProps) {
   const st = t.studio;
   return (
     <div className={s.stepBody}>
-      <TileGroup label={st.layoutLabel} columns={2} value={[config.layout]}
+      <TileGroup label={st.layoutLabel} columns={3} value={[config.layout]}
         onChange={(v) => v[0] && setLayout(v[0] as LayoutId)}
         options={LAYOUT_IDS.map((id) => ({
-          value: id, label: t.home.layouts[id].name, description: t.home.layouts[id].body,
+          value: id, label: t.home.layouts[id].name,
           media: <span className={s.tilePlan}><LayoutPlan layout={id} /></span>,
         }))} />
-      <Select label={st.family.label} hint={st.family.hint} value={config.family ?? 'none'}
+      <Select label={st.family.label} value={config.family ?? 'none'}
         options={[{ value: 'none', label: st.family.none }, ...FAMILY_IDS.map((id) => ({ value: id, label: t.home.families[id].name }))]}
         onChange={(v) => {
           if (!v || v === 'none') return update((c) => ({ ...c, family: null }));
@@ -73,17 +75,16 @@ export function DimensionsStep({ config, update, units, setUnits }: StepProps) {
       <ToggleButtonGroup label={st.dims.units} size="sm" value={[units]} onChange={(v) => v[0] && setUnits(v[0] as Units)}
         items={[{ id: 'imperial', label: st.dims.imperial }, { id: 'metric', label: st.dims.metric }]} />
       {roles.map((role, i) => (
-        <LengthField key={`${config.layout}-${i}`} label={st.dims.run[role]} hint={i === 0 ? st.dims.runHint : undefined}
+        <LengthField key={`${config.layout}-${i}`} label={st.dims.run[role]}
           inches={config.lengths[i]} units={units} limits={LIMITS.length}
           onChange={(v) => update((c) => ({ ...c, lengths: c.lengths.map((x, k) => (k === i ? v : x)) }))} />
       ))}
-      <LengthField label={st.dims.depth} hint={st.dims.depthHint} inches={config.depth} units={units} limits={LIMITS.depth}
+      <LengthField label={st.dims.depth} inches={config.depth} units={units} limits={LIMITS.depth}
         onChange={(v) => update((c) => ({ ...c, depth: v }))} />
       {roles.length > 1 && (roles.includes('front') || roles.includes('island')) ? (
         <LengthField label={st.dims.aisle} inches={config.aisle} units={units} limits={LIMITS.aisle}
           onChange={(v) => update((c) => ({ ...c, aisle: v }))} />
       ) : null}
-      <InlineAlert status="info">{st.dims.notSure}</InlineAlert>
     </div>
   );
 }
@@ -119,11 +120,11 @@ export function CookingStep({ config, update }: StepProps) {
           if (v === 'none') return update((c) => setTypes(c, ['grill'], []));
           if (v) update((c) => ({ ...setTypes(c, ['grill'], ['grill']), grillSize: Number(v) as GrillSize }));
         }} />
-      <TileGroup label={st.cooking.extras} hint={st.cooking.extrasHint} selectionMode="multiple" columns={3}
+      <TileGroup label={st.cooking.extras} selectionMode="multiple" columns={3}
         value={config.modules.filter((m) => extras.includes(m.type)).map((m) => m.type)}
         onChange={(v) => update((c) => setTypes(c, extras, v as ModuleType[]))}
         options={extras.map((type) => ({ value: type, label: st.modules[type] }))} />
-      <RadioGroup label={st.cooking.fuel} hint={st.cooking.fuelHint} orientation="horizontal" value={config.fuel}
+      <RadioGroup label={st.cooking.fuel} orientation="horizontal" value={config.fuel}
         onChange={(v) => update((c) => ({ ...c, fuel: v as Fuel }))}
         options={FUELS.map((f) => ({ value: f, label: st.cooking.fuels[f] }))} />
       <Placement config={config} update={update} scope={typesIn(['cooking'])} />
@@ -137,7 +138,7 @@ export function FeaturesStep({ config, update }: StepProps) {
   const scope = typesIn(['refrigeration', 'water', 'storage']);
   return (
     <div className={s.stepBody}>
-      <TileGroup label={st.features.label} hint={st.features.hint} selectionMode="multiple" columns={2}
+      <TileGroup label={st.features.label} selectionMode="multiple" columns={2}
         value={config.modules.filter((m) => scope.includes(m.type)).map((m) => m.type)}
         onChange={(v) => update((c) => setTypes(c, scope, v as ModuleType[]))}
         options={scope.map((type) => ({ value: type, label: st.modules[type] }))} />
@@ -151,7 +152,6 @@ export function MaterialsStep({ config, update }: StepProps) {
   const mt = t.studio.materials;
   return (
     <div className={s.stepBody}>
-      <InlineAlert status="info">{mt.hint}</InlineAlert>
       <TileGroup label={mt.countertop} columns={2} value={config.countertop ? [config.countertop] : []}
         onChange={(v) => update((c) => ({ ...c, countertop: (v[0] as Countertop) ?? null }))}
         options={COUNTERTOPS.map((m) => ({ value: m, label: mt.countertops[m] }))} />
@@ -165,11 +165,33 @@ export function MaterialsStep({ config, update }: StepProps) {
   );
 }
 
-export function StepSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function StepSection({ id, title, info, children }: { id: string; title: string; info?: ReactNode; children: ReactNode }) {
   return (
     <section aria-labelledby={`step-${id}`} className={s.step}>
-      <h2 id={`step-${id}`} className={s.stepTitle} tabIndex={-1}>{title}</h2>
+      <InfoHeading tip={info}><h2 id={`step-${id}`} className={s.stepTitle} tabIndex={-1}>{title}</h2></InfoHeading>
       {children}
     </section>
   );
+}
+
+/** What used to be helper text under each control: now one press away, behind the step title's info icon. */
+export function stepInfo(id: string, t: Dictionary): ReactNode {
+  const st = t.studio;
+  switch (id) {
+    case 'layout':
+      return (<>
+        <dl>{LAYOUT_IDS.map((l) => <div key={l}><dt>{t.home.layouts[l].name}</dt><dd>{t.home.layouts[l].body}</dd></div>)}</dl>
+        <p>{st.family.label}: {st.family.hint}</p>
+      </>);
+    case 'dimensions':
+      return (<><p>{st.dims.runHint}</p><p>{st.dims.depth}: {st.dims.depthHint}</p><p>{st.dims.notSure}</p></>);
+    case 'cooking':
+      return <p>{st.cooking.fuel}: {st.cooking.fuelHint}</p>;
+    case 'materials':
+      return <p>{st.materials.hint}</p>;
+    case 'review':
+      return <p>{st.statusNote}</p>;
+    default:
+      return null;
+  }
 }

@@ -13,6 +13,7 @@ export const modelEs: W<typeof modelEn> = {
   hotspots: 'Elementos de tu diseño',
   dimensions: 'Mostrar medidas',
   stagesLabel: 'Secuencia de construcción',
+  modes: { label: 'Vista del modelo', footprint: 'Líneas', equipment: 'Estructura', finished: 'Render' },
   play: 'Ver la construcción',
   stop: 'Detener',
   fig: (n: number) => `Fig. ${String(n).padStart(2, '0')}`,
@@ -38,5 +39,6 @@ export const modelEs: W<typeof modelEn> = {
     photo: 'Proyecto real',
     projectPhoto: 'Proyecto real de SKD',
   },
+  disclaimerShort: 'Modelo ilustrativo. Valores de planificación, no planos de construcción.',
   disclaimer: 'Modelo ilustrativo dibujado a escala con tus medidas. Las alturas, las formas de los equipos, los colores y los recorridos de instalaciones son valores de planificación, no planos de construcción.',
 };

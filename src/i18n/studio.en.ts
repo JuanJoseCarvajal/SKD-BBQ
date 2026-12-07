@@ -1,19 +1,17 @@
 /** Kitchen Design Studio copy (US English). Same rules as en.ts: no prices, specs or claims SKD has not verified. */
 export const studioEn = {
   title: 'Kitchen Design Studio',
-  intro: 'Design at your own pace. Your progress saves on this device automatically.',
+  info: {
+    label: 'About the studio',
+    firstTitle: 'First time here?',
+    saves: 'Your progress saves on this device.',
+    dismiss: 'Got it',
+    step: (step: string) => `About ${step}`,
+  },
   stepsLabel: 'Design steps',
   steps: { layout: 'Layout', dimensions: 'Dimensions', cooking: 'Cooking', features: 'Features', materials: 'Materials', review: 'Review' },
-  stepHeadings: {
-    layout: 'Select your layout',
-    dimensions: 'Define your available space',
-    cooking: 'Choose your cooking equipment',
-    features: 'Add refrigeration, water and storage',
-    materials: 'Select materials and finishes',
-    review: 'Review your design and estimate',
-  },
   nav: { back: 'Back', next: 'Next', toReview: 'Review design' },
-  toolbar: { label: 'Design actions', undo: 'Undo', redo: 'Redo', reset: 'Start over', share: 'Copy share link', save: 'Save design' },
+  toolbar: { label: 'Design actions', undo: 'Undo', redo: 'Redo', reset: 'Reset', share: 'Share', save: 'Save' },
   toasts: {
     saved: 'Design saved on this device',
     linkCopied: 'Share link copied',
@@ -22,7 +20,7 @@ export const studioEn = {
   },
   reset: { title: 'Start over?', body: 'This clears your design. You can undo it right after.', confirm: 'Start over', cancel: 'Keep my design' },
   family: { label: 'Start from', none: 'My own selection', hint: 'Applies a curated set of equipment. Your layout and sizes stay as they are.' },
-  layoutLabel: 'Layout',
+  layoutLabel: 'Shape',
   dims: {
     units: 'Units',
     imperial: 'Feet and inches',

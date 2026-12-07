@@ -60,6 +60,8 @@ interface Props {
   fill?: boolean;
 }
 
+const MODES = ['footprint', 'equipment', 'finished'] as const;
+
 export function ModelView({ config, geometry, units, controls = 'full', blockedRuns = [], fallback, stage: stageProp, onStageChange, autoRotate, className, photo = null, bare = false, fill = false }: Props) {
   const { t, locale } = useI18n();
   const m = t.model;
@@ -224,9 +226,18 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
           </div>
           <div className={s.sequence}>
             <div className={s.stages}>
-              <ToggleButtonGroup label={m.stagesLabel} size="sm" value={[stage]} disallowEmptySelection
-                onChange={(v) => { if (v[0]) { setPlaying(false); setStage(v[0] as BuildStage); } }}
-                items={BUILD_STAGES.map((x, i) => ({ id: x, label: `${String(i + 1).padStart(2, '0')} ${m.stages[x].name}` }))} />
+              {/* Studio (fill): three model views, so the only numbered sequence on screen is the studio's own steps.
+                  The home story and full controls keep the six build stages. */}
+              {fill ? (
+                <ToggleButtonGroup label={m.modes.label} size="sm" disallowEmptySelection
+                  value={[k === 0 ? 'footprint' : k < BUILD_STAGES.length - 1 ? 'equipment' : 'finished']}
+                  onChange={(v) => { if (v[0]) { setPlaying(false); setStage(v[0] as BuildStage); } }}
+                  items={MODES.map((x) => ({ id: x, label: m.modes[x] }))} />
+              ) : (
+                <ToggleButtonGroup label={m.stagesLabel} size="sm" value={[stage]} disallowEmptySelection
+                  onChange={(v) => { if (v[0]) { setPlaying(false); setStage(v[0] as BuildStage); } }}
+                  items={BUILD_STAGES.map((x, i) => ({ id: x, label: `${String(i + 1).padStart(2, '0')} ${m.stages[x].name}` }))} />
+              )}
             </div>
             <Button variant="secondary" size="sm" onClick={() => {
               if (playing) return setPlaying(false);
@@ -254,7 +265,7 @@ export function ModelView({ config, geometry, units, controls = 'full', blockedR
           <p className={`${s.note} ${s.howTo}`}>{hotspotsOn ? m.howTo : m.howToEarly}</p>
         </>
       ) : null}
-      {bare ? null : <figcaption className={s.note}>{m.disclaimer}</figcaption>}
+      {bare ? null : <figcaption className={s.note}>{fill ? m.disclaimerShort : m.disclaimer}</figcaption>}
     </figure>
   );
 }

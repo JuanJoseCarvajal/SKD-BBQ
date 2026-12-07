@@ -4,19 +4,17 @@ type W<T> = T extends string ? string : T extends (...a: infer A) => infer R ? (
 /** Copy del Kitchen Design Studio (español). */
 export const studioEs: W<typeof studioEn> = {
   title: 'Kitchen Design Studio',
-  intro: 'Diseña a tu ritmo. Tu avance se guarda automáticamente en este dispositivo.',
+  info: {
+    label: 'Sobre el estudio',
+    firstTitle: '¿Primera vez aquí?',
+    saves: 'Tu avance se guarda en este dispositivo.',
+    dismiss: 'Entendido',
+    step: (step: string) => `Sobre ${step}`,
+  },
   stepsLabel: 'Pasos del diseño',
   steps: { layout: 'Distribución', dimensions: 'Medidas', cooking: 'Cocción', features: 'Extras', materials: 'Materiales', review: 'Revisión' },
-  stepHeadings: {
-    layout: 'Elige tu distribución',
-    dimensions: 'Define el espacio disponible',
-    cooking: 'Elige tus equipos de cocción',
-    features: 'Agrega refrigeración, agua y almacenamiento',
-    materials: 'Elige materiales y acabados',
-    review: 'Revisa tu diseño y estimado',
-  },
   nav: { back: 'Atrás', next: 'Siguiente', toReview: 'Revisar diseño' },
-  toolbar: { label: 'Acciones del diseño', undo: 'Deshacer', redo: 'Rehacer', reset: 'Empezar de nuevo', share: 'Copiar enlace', save: 'Guardar diseño' },
+  toolbar: { label: 'Acciones del diseño', undo: 'Deshacer', redo: 'Rehacer', reset: 'Restablecer', share: 'Compartir', save: 'Guardar' },
   toasts: {
     saved: 'Diseño guardado en este dispositivo',
     linkCopied: 'Enlace copiado',
@@ -25,7 +23,7 @@ export const studioEs: W<typeof studioEn> = {
   },
   reset: { title: '¿Empezar de nuevo?', body: 'Esto borra tu diseño. Puedes deshacerlo justo después.', confirm: 'Empezar de nuevo', cancel: 'Conservar mi diseño' },
   family: { label: 'Empezar desde', none: 'Mi propia selección', hint: 'Aplica un conjunto curado de equipos. Tu distribución y medidas no cambian.' },
-  layoutLabel: 'Distribución',
+  layoutLabel: 'Forma',
   dims: {
     units: 'Unidades',
     imperial: 'Pies y pulgadas',

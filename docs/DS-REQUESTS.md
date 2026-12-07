@@ -38,6 +38,7 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-31 | Scoped theme helper (`applyTheme` on a subtree with a fixed color scheme) | Dark blueprint stage inside light pages | `useThemeTokens` copies `<html>` theme attributes onto the stage with `data-color-scheme="dark"` |
 | DSR-32 | Full-bleed media background (cover image behind content, with a token scrim for text contrast) | Home hero and closing over real SKD photos | `<img>` with `object-fit: cover` and a `color-mix` scrim from `--ark-color-bg-canvas`, section forced to the dark scheme with `useThemeTokens` |
 | DSR-33 | Scroll-linked progress / stepper for full-screen stories (segmented bar, continuous fill) | "From line to kitchen" pinned story | Decorative segments filled from a CSS variable; navigation through `Button` prev/next |
+| DSR-34 | Toggletip (info icon that opens a short note on press) and dismissible InlineAlert | Site-wide info rule: helper text behind an info icon, first-visit notes | `InfoTip` composes `Popover` + icon-only `Button`; `FirstVisitNote` puts a "Got it" `Button` inside `InlineAlert` and remembers it in localStorage (`src/layout/InfoTip.tsx`) |
 
 Home uses `LinkButton` and `Link` only (Card dropped in the minimal redesign). Available for Phase 2: `Stepper`, `TileGroup`, The 3D view adds `ToggleButtonGroup`, `Tooltip`, `Switch`, `Button`, `Icon`.
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,

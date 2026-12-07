@@ -15,7 +15,8 @@ import { ModelView } from './model/ModelView.tsx';
 import { photoForLayout } from '../assets/projects/photos.ts';
 import { IsoView } from './IsoView.tsx';
 import { EstimateTable } from './Estimate.tsx';
-import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, type StepProps } from './Steps.tsx';
+import { CookingStep, DimensionsStep, FeaturesStep, LayoutStep, MaterialsStep, StepSection, stepInfo, type StepProps } from './Steps.tsx';
+import { FirstVisitNote, InfoHeading, InfoTip } from '../layout/InfoTip.tsx';
 import { initialConfiguration, saveDesign, useStudio } from './useStudio.ts';
 import { formatLength, type Units } from './format.ts';
 import s from './Studio.module.css';
@@ -100,10 +101,13 @@ export function StudioPage() {
   return (
     <div className={s.studio} style={{ ['--studio-n' as string]: STEPS.length, ['--studio-k' as string]: step }}>
       <header className={s.head}>
-        <div className={s.heading}>
+        <InfoHeading tip={
+          <InfoTip label={st.info.label} title={st.title} closeLabel={st.estimate.close}>
+            <p>{st.statusNote}</p><p>{st.info.saves}</p>
+          </InfoTip>
+        }>
           <h1 className={s.eyebrow}>{st.title}</h1>
-          <p className={s.title}>{st.intro}</p>
-        </div>
+        </InfoHeading>
         <div role="toolbar" aria-label={st.toolbar.label} className={s.toolbar}>
           <Button variant="secondary" size="sm" onClick={studio.undo} disabled={!studio.canUndo}>{st.toolbar.undo}</Button>
           <Button variant="secondary" size="sm" onClick={studio.redo} disabled={!studio.canRedo}>{st.toolbar.redo}</Button>
@@ -111,13 +115,20 @@ export function StudioPage() {
           <Button variant="secondary" size="sm" onClick={share}>{st.toolbar.share}</Button>
           <Button size="sm" onClick={save}>{st.toolbar.save}</Button>
         </div>
+        <div className={s.firstNote}>
+          <FirstVisitNote id="studio" title={st.info.firstTitle} dismissLabel={st.info.dismiss}>
+            {st.statusNote} {st.info.saves}
+          </FirstVisitNote>
+        </div>
       </header>
 
       <div className={s.workspace}>
         <div className={s.panel}>
           <p className={s.big} aria-hidden="true">{String(step + 1).padStart(2, '0')}</p>
-          <StepSection id={id} title={st.stepHeadings[id]}>
-            <InlineAlert status={statusAlert} title={st.status[status]}>{st.statusNote}</InlineAlert>
+          <StepSection id={id} title={st.steps[id]} info={stepInfo(id, t) ? (
+            <InfoTip label={st.info.step(st.steps[id])} title={st.steps[id]} closeLabel={st.estimate.close}>{stepInfo(id, t)}</InfoTip>
+          ) : undefined}>
+            {status !== 'pending-review' || id === 'review' ? <InlineAlert status={statusAlert}>{st.status[status]}</InlineAlert> : null}
             {View ? <View {...stepProps} /> : (
               <div className={s.stepBody}>
                 <h3 className={s.subTitle}>{st.review.findingsTitle}</h3>
@@ -181,7 +192,7 @@ export function StudioPage() {
             <div className={s.stepNav}>
               <Button variant="secondary" size="sm" aria-label={st.nav.back} disabled={step === 0} onClick={() => setStep(step - 1)}><Icon icon={ArrowLeft} size="sm" /></Button>
               {step < STEPS.length - 1 ? (
-                <Button size="sm" onClick={() => setStep(step + 1)}>{step === STEPS.length - 2 ? st.nav.toReview : st.nav.next} <Icon icon={ArrowRight} size="sm" /></Button>
+                <Button size="sm" onClick={() => setStep(step + 1)}>{st.steps[STEPS[step + 1]]} <Icon icon={ArrowRight} size="sm" /></Button>
               ) : null}
             </div>
           </aside>

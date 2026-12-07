@@ -1,0 +1,5 @@
+.heading { display: flex; align-items: center; gap: var(--ark-space-2); flex-wrap: wrap; }
+.body { display: flex; flex-direction: column; gap: var(--ark-space-2); font-size: var(--ark-font-size-sm); color: var(--ark-color-text-secondary); max-width: 40ch; }
+.body p, .body dl, .body dd { margin: 0; }
+.body dt { font-weight: var(--ark-font-weight-semibold); color: var(--ark-color-text-primary); }
+.note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ark-space-2) var(--ark-space-3); }
