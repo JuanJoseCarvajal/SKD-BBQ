@@ -9,16 +9,12 @@ const STORAGE_KEY = 'skd.locale';
 interface I18nValue { locale: Locale; t: Dictionary; setLocale: (l: Locale) => void }
 const I18nContext = createContext<I18nValue | null>(null);
 
+/** English only for now (owner decision 2026-12-07): there is no language switch, so a stored "es" is ignored. */
 function initialLocale(): Locale {
-  try {
-    const stored = globalThis.localStorage?.getItem(STORAGE_KEY);
-    return stored === 'es' || stored === 'en' ? stored : 'en';
-  } catch {
-    return 'en';
-  }
+  return 'en';
 }
 
-/** English first (spec §02); Spanish on request. The choice persists and sets `<html lang>`. */
+/** English (spec §02). Spanish stays in sync for when a switch returns. Sets `<html lang>`. */
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   useEffect(() => {

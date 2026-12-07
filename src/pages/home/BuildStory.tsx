@@ -71,7 +71,6 @@ export function BuildStory() {
             <p className={s.eyebrow}>{h.build.eyebrow}</p>
             <h2 id="build-title" className={s.h2}>{h.build.title}</h2>
           </div>
-          <p className={s.figLabel} aria-hidden="true">{m.fig(k + 1)} · {m.stages[stage].name}</p>
         </header>
 
         <div className={s.stageArea}>

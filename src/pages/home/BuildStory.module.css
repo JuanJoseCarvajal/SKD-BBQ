@@ -17,13 +17,12 @@
 
 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--ark-space-4); }
 .heading { display: flex; flex-direction: column; gap: var(--ark-space-1); }
-.eyebrow, .figLabel {
+.eyebrow {
   margin: 0;
   font: var(--ark-typography-label-md-font-weight) var(--ark-typography-label-md-font-size) / var(--ark-typography-label-md-line-height) var(--ark-typography-label-md-font-family);
   text-transform: uppercase; letter-spacing: 0.08em;
 }
 .eyebrow { color: var(--ark-color-action-secondary-text); }
-.figLabel { color: var(--ark-color-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .h2 {
   margin: 0;
   font: var(--ark-typography-heading-lg-font-weight) var(--ark-typography-heading-lg-font-size) / var(--ark-typography-heading-lg-line-height) var(--ark-typography-heading-lg-font-family);

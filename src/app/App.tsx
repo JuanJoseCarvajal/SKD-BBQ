@@ -22,7 +22,7 @@ export function App() {
     // ArkansDS Link is a React Aria Link: RouterProvider turns its hrefs into client-side navigation.
     <RouterProvider navigate={navigate} useHref={useHref}>
       <a href="#main" className={s.skip}>{t.skipLink}</a>
-      <SiteHeader />
+      <SiteHeader colorScheme={colorScheme} onColorScheme={setColorScheme} />
       <main id="main" tabIndex={-1} className={s.main}>
         <Routes>
           <Route index element={<HomePage />} />
@@ -31,7 +31,7 @@ export function App() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
-      <SiteFooter colorScheme={colorScheme} onColorScheme={setColorScheme} />
+      <SiteFooter />
     </RouterProvider>
   );
 }

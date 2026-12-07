@@ -22,7 +22,7 @@ export const en = {
     myProject: 'My Project',
   },
   cta: { design: 'Design My Kitchen', book: 'Book a Site Visit', myProject: 'My Project' },
-  prefs: { switchLanguage: 'Español', switchLanguageLabel: 'Ver el sitio en español', theme: { system: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' } },
+  prefs: { theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' } },
   home: {
     eyebrow: 'Outdoor kitchens & BBQ islands, designed and built by SKD',
     title: 'Imagine it. Design it. Build it. Enjoy it.',

@@ -22,7 +22,7 @@ export const es: Dictionary = {
     myProject: 'Mi proyecto',
   },
   cta: { design: 'Diseñar mi cocina', book: 'Agendar visita técnica', myProject: 'Mi proyecto' },
-  prefs: { switchLanguage: 'English', switchLanguageLabel: 'View the site in English', theme: { system: 'Tema: auto', light: 'Tema: claro', dark: 'Tema: oscuro' } },
+  prefs: { theme: { toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro' } },
   home: {
     eyebrow: 'Cocinas exteriores e islas BBQ, diseñadas y construidas por SKD',
     title: 'Imagínala. Diséñala. Constrúyela. Disfrútala.',
