@@ -13,7 +13,7 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-06 | Heading / Text components (or text-style utilities) for app pages | All headings and body copy | CSS reading `--ark-typography-*` tokens |
 | DSR-07 | Media components: Image/Media card with aspect ratio, caption, placeholder | Projects, materials, appliances | Dashed placeholder box in `HomePage.module.css` |
 | DSR-08 | Logo/image link (Link wrapping media, focus ring) | Header logo | Plain `<a>` with token focus outline |
-| DSR-09 | Per-brand CSS export (`@arkansds/tokens/themes/skd.css`) | Bundle size: `themes.css` ships all brands (~200 kB raw, ~10 kB gzip) | Import `themes.css` |
+| DSR-09 | ✅ Shipped in ArkansDS 5aeae08: `@arkansds/tokens/themes/skd.css` | App CSS went from 227.3 kB to 57.3 kB raw (14.2 to 9.7 kB gzip) | — |
 | DSR-10 | Outlined SKD logo SVG (text converted to paths) | Header, favicon | Logo uses Mundial text; local copy adds `Inter, Arial, sans-serif` fallback |
 | DSR-11 | ✅ Shipped: `Stepper` | Kitchen Design Studio (Phase 2), booking flow | — |
 | DSR-12 | ✅ `Select`, `NumberField` (units) shipped; Slider still open | Dimensions, options (Phase 2–3) | — |

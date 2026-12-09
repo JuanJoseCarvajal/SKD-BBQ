@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, MemoryRouter } from 'react-router';
-import '@arkansds/tokens/themes.css';
+import '@arkansds/tokens/themes/skd.css';
 import '@arkansds/tokens/fonts.css';
 import '@arkansds/react/styles.css';
 import './app/global.css';
