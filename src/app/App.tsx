@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useHref, useNavigate } from 'react-router';
 import { RouterProvider } from 'react-aria-components';
 import { useI18n } from '../i18n/I18nProvider.tsx';
@@ -6,6 +6,8 @@ import { SiteHeader } from '../layout/SiteHeader.tsx';
 import { SiteFooter } from '../layout/SiteFooter.tsx';
 import { HomePage } from '../pages/home/HomePage.tsx';
 import { PlaceholderPage } from '../pages/PlaceholderPage.tsx';
+// The studio pulls in the heavier ArkansDS overlays (Select, Dialog, Toast): load it only on /design.
+const StudioPage = lazy(() => import('../studio/StudioPage.tsx').then((m) => ({ default: m.StudioPage })));
 import { ROUTES } from './routes.ts';
 import { applySkdTheme, storedColorScheme, type ColorSchemeChoice } from './theme.ts';
 import s from './App.module.css';
@@ -24,7 +26,8 @@ export function App() {
       <main id="main" tabIndex={-1} className={s.main}>
         <Routes>
           <Route index element={<HomePage />} />
-          {Object.values(ROUTES).map((r) => <Route key={r.path} path={r.path} element={<PlaceholderPage route={r} />} />)}
+          <Route path={ROUTES.designer.path} element={<Suspense fallback={null}><StudioPage /></Suspense>} />
+          {Object.values(ROUTES).filter((r) => r !== ROUTES.designer).map((r) => <Route key={r.path} path={r.path} element={<PlaceholderPage route={r} />} />)}
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

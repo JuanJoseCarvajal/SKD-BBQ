@@ -1,0 +1,33 @@
+.figure { margin: 0; display: flex; flex-direction: column; gap: var(--ark-space-3); }
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  background: var(--ark-color-bg-canvas);
+  border-radius: var(--ark-radius-md);
+  border: var(--ark-border-width-default) solid var(--ark-color-border-default);
+}
+.run, .corner { stroke: var(--ark-color-text-primary); stroke-width: 0.6; }
+.corner { stroke-dasharray: 2 1.5; }
+.blocked { stroke: var(--ark-color-border-danger); stroke-width: 1.6; }
+.module { stroke: var(--ark-color-text-primary); stroke-width: 0.6; }
+.cooking { fill: var(--ark-color-action-primary-bg); background: var(--ark-color-action-primary-bg); color: var(--ark-color-action-primary-text); }
+.refrigeration { fill: var(--ark-color-bg-info-subtle); background: var(--ark-color-bg-info-subtle); color: var(--ark-color-text-info); }
+.water { fill: var(--ark-color-bg-success-subtle); background: var(--ark-color-bg-success-subtle); color: var(--ark-color-text-success); }
+.storage { fill: var(--ark-color-bg-surface); background: var(--ark-color-bg-surface); color: var(--ark-color-text-primary); }
+.code { fill: var(--ark-color-text-primary); font-family: var(--ark-font-family-base); font-weight: var(--ark-font-weight-bold); }
+.onCooking { fill: var(--ark-color-action-primary-text); }
+.dim line { stroke: var(--ark-color-text-secondary); stroke-width: 0.5; }
+.dim text { fill: var(--ark-color-text-primary); font-family: var(--ark-font-family-base); font-weight: var(--ark-font-weight-semibold); }
+.caption { display: flex; flex-direction: column; gap: var(--ark-space-2); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ark-space-2) var(--ark-space-4); font-size: var(--ark-font-size-sm); color: var(--ark-color-text-primary); }
+.legend li { display: inline-flex; align-items: center; gap: var(--ark-space-2); }
+.swatch {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.2em; height: 1.6em; padding: 0 var(--ark-space-1);
+  border: var(--ark-border-width-default) solid var(--ark-color-text-primary);
+  border-radius: var(--ark-radius-sm);
+  font-size: var(--ark-font-size-xs); font-weight: var(--ark-font-weight-bold);
+}
+.note { margin: 0; font-size: var(--ark-font-size-xs); color: var(--ark-color-text-secondary); line-height: var(--ark-font-line-height-body); }

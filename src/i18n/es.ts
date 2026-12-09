@@ -1,4 +1,5 @@
 import type { Dictionary } from './en.ts';
+import { studioEs } from './studio.es.ts';
 
 /** Spanish (secondary). Same copy rules as `en.ts`. */
 export const es: Dictionary = {
@@ -27,6 +28,27 @@ export const es: Dictionary = {
     lead: 'Planea la cocina exterior que cabe en tu espacio, elige electrodomésticos y acabados reales y mira cómo toma forma tu estimado antes de que alguien visite tu casa.',
     noAccount: 'No necesitas una cuenta para empezar a diseñar.',
     heroFigure: 'Vista superior de una cocina exterior en L con parrilla empotrada, dibujada en el Kitchen Design Studio.',
+    quickStart: '¿Qué estás planeando?',
+    heroFigure3d: 'Ilustración de una cocina exterior en L, dibujada por el Kitchen Design Studio a partir de un diseño de ejemplo.',
+    build: {
+      eyebrow: 'Cómo funciona',
+      title: 'Cuatro pasos, de una línea en tu patio a tu primera parrillada',
+      lead: 'Desplázate para seguir una cocina de ejemplo, de la primera línea al dibujo terminado.',
+      figLabel: (n: number, name: string) => `${String(n).padStart(2, '0')} · ${name}`,
+      steps: [
+        { name: 'Líneas', title: 'Imagínala', body: 'Elige la forma más parecida a tu patio y traza el espacio que puede usar tu cocina. No necesitas una cuenta.' },
+        { name: 'Diseño', title: 'Diséñala', body: 'Ubica la parrilla, la refrigeración y el almacenamiento, elige acabados y mira cómo se arma un estimado detallado.' },
+        { name: 'Render', title: 'Constrúyela', body: 'Un asesor de SKD confirma cada medida en sitio. Gas, electricidad y estructura siempre los revisa un profesional antes de construir.' },
+        { name: 'Terminada', title: 'Disfrútala', body: 'Cocina, recibe a los tuyos y pasa la tarde afuera, en una cocina hecha para tu espacio.' },
+      ],
+      cta: 'Empezar mi diseño',
+      progress: 'Progreso',
+    },
+    projectsLead: 'Cocinas recientes construidas por SKD en el sur de Florida.',
+    projectsCaption: (place: string | undefined, date: string | undefined) => [place, date].filter(Boolean).join(' · '),
+    projectsPhotoNote: 'Proyectos reales de SKD. Fotos con retoque ligero para la web (solo recorte, color y nitidez).',
+    layoutsShort: 'O empieza desde una forma',
+    safetyNote: 'Cada diseño se verifica contra las especificaciones de los equipos. Gas, electricidad y estructura siempre los revisa un profesional antes de construir.',
     stagesTitle: 'De la idea a tu primera parrillada',
     stagesLead: 'Un solo equipo y un solo lugar para seguir tu proyecto, en tres etapas.',
     stages: {
@@ -64,6 +86,7 @@ export const es: Dictionary = {
     closingTitle: '¿Listo para ver qué cabe en tu espacio?',
     closingBody: 'Empieza a diseñar en línea, o agenda una visita y deja que nuestro equipo mida y te asesore en sitio.',
   },
+  studio: studioEs,
   placeholder: {
     comingSoon: 'Esta sección está en construcción.',
     backHome: 'Volver al inicio',

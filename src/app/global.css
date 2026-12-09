@@ -6,6 +6,7 @@
   --skd-container-max: 1200px;
   --skd-gutter: var(--ark-space-5);
   --skd-section-y: calc(var(--ark-space-6) * 2);
+  --skd-studio-max: 1440px;
 }
 @media (max-width: 767.98px) {
   :root { --skd-gutter: var(--ark-space-4); --skd-section-y: var(--ark-space-6); }

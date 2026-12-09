@@ -31,7 +31,7 @@ Exit: owner approves personas, permission matrix, service-area wording and the d
 
 Pending in Phase 1: real photography (DSR-07), outlined logo (DSR-10), mobile menu (DSR-05).
 
-## Phase 2 — Kitchen Design Studio MVP (2D)  ← next
+## Phase 2 — Kitchen Design Studio MVP (2D)  ← in review
 
 Goal: the configurator works before any account or site visit (§05, §09).
 - **Parametric configuration model** (single source of state, §10): layout, runs with dimensions (imperial, metric
@@ -84,6 +84,8 @@ Construction planning, milestones, progress photos, approvals, change orders, do
 warranties and maintenance. Role-based access per the Phase 0 matrix.
 
 ## Phase 7 — 3D visualization
+
+Reference patterns in docs/REFERENCES.md (orbit, sun slider, hotspots, AR placement).
 
 React Three Fiber views (rotate, zoom, top/front/perspective, material switching, equipment swap) driven by the same
 configuration state. Only licensed manufacturer assets or modular geometry. AI lifestyle images labeled *conceptual*.

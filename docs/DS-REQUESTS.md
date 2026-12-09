@@ -1,6 +1,6 @@
 # ArkansDS requests from SKD-BBQ
 
-Gaps found while building SKD on ArkansDS (pinned commit `1299104`). Each item states the current local workaround,
+Gaps found while building SKD on ArkansDS (pinned commit `67aceb8`). Each item states the current local workaround,
 which must be removed when the DS ships the capability. Nothing here is a parallel component.
 
 | ID | Request | Needed for | Local workaround now |
@@ -13,7 +13,7 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-06 | Heading / Text components (or text-style utilities) for app pages | All headings and body copy | CSS reading `--ark-typography-*` tokens |
 | DSR-07 | Media components: Image/Media card with aspect ratio, caption, placeholder | Projects, materials, appliances | Dashed placeholder box in `HomePage.module.css` |
 | DSR-08 | Logo/image link (Link wrapping media, focus ring) | Header logo | Plain `<a>` with token focus outline |
-| DSR-09 | Per-brand CSS export (`@arkansds/tokens/themes/skd.css`) | Bundle size: `themes.css` ships all brands (~200 kB raw, ~10 kB gzip) | Import `themes.css` |
+| DSR-09 | ✅ Shipped in ArkansDS 5aeae08: `@arkansds/tokens/themes/skd.css` | App CSS went from 227.3 kB to 57.3 kB raw (14.2 to 9.7 kB gzip) | — |
 | DSR-10 | Outlined SKD logo SVG (text converted to paths) | Header, favicon | Logo uses Mundial text; local copy adds `Inter, Arial, sans-serif` fallback |
 | DSR-11 | ✅ Shipped: `Stepper` | Kitchen Design Studio (Phase 2), booking flow | — |
 | DSR-12 | ✅ `Select`, `NumberField` (units) shipped; Slider still open | Dimensions, options (Phase 2–3) | — |
@@ -21,8 +21,15 @@ which must be removed when the DS ships the capability. Nothing here is a parall
 | DSR-14 | ✅ Shipped: `Dialog` (with Sheet), `Popover`, `Tooltip` | Configurator mobile, confirmations | — |
 | DSR-15 | Tabs, Badge/Tag still open (`InlineAlert`, `Toast` shipped) | Validation states (valid / warning / blocking / pending review), autosave | Info box built from `--ark-color-*-info` tokens |
 | DSR-16 | Date and time picker | Book a Visit (Phase 3) | — |
-| DSR-17 | Data table / description list | Itemized estimate, bill of materials | — |
+| DSR-17 | Data table / description list | Itemized estimate, bill of materials | Native `<table>` styled with tokens in `Studio.module.css` |
+| DSR-18 | Visible label option on `ToggleButtonGroup` | Units and color family in the studio | `<p aria-hidden>` label above the group |
+| DSR-19 | Responsive `Stepper` (compact "Step 3 of 6" on narrow screens) | Studio on mobile | Stepper wraps onto two lines |
+| DSR-20 | Chip / quick-filter link style | Hero quick start ("What are you planning?") | `Link` standalone in a wrapping list |
+| DSR-21 | Sticky action bar pattern (mobile bottom bar with summary and primary action) | Studio compact estimate | Local CSS (`.estimateBar`) |
+| DSR-24 | ✅ Shipped in ArkansDS e952e1c: `Image` (@arkansds/react/image). Image / Figure component (aspect ratio, `srcset`, caption slot, loading placeholder) | Real project photos on home and future Projects page | Hero and gallery use `Image`; the process crossfade keeps a decorative native img |
+| DSR-23 | ✅ Shipped in ArkansDS 626693c: `sideEffects`, lazy Toast queue, per-component subpaths | Home entry chunk went from 196.4 KB to 127.7 KB gzip (−35%) with the studio lazy-loaded | — |
+| DSR-22 | Drafting-grid / blueprint surface and motion tokens for scroll-linked reveals | Home build sequence, hero figure | Local CSS gradients from `--ark-color-border-default`; motion uses `--ark-motion-*` |
 
-Used now: `Button`, `LinkButton`, `Link`, `Card`, `Icon`. Available for Phase 2: `Stepper`, `TileGroup`,
+Home uses `LinkButton` and `Link` only (Card dropped in the minimal redesign). Available for Phase 2: `Stepper`, `TileGroup`,
 `ToggleButtonGroup`, `NumberField`, `Select`, `RadioGroup`, `Switch`, `TextArea`, `InlineAlert`, `Dialog`/Sheet,
 `Popover`, `Tooltip`, `Menu`, `Toast`.

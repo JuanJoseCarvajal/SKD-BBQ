@@ -1,4 +1,5 @@
 import type { FamilyId, LayoutId, StageId } from '../domain/catalog.ts';
+import { studioEn } from './studio.en.ts';
 
 /** US English (primary). Copy rule: no prices, reviews, certifications, partnerships or metrics until SKD verifies them. */
 export const en = {
@@ -27,6 +28,27 @@ export const en = {
     lead: 'Plan the outdoor kitchen that fits your space, choose real appliances and finishes, and see your estimate take shape before anyone visits your home.',
     noAccount: 'No account needed to start designing.',
     heroFigure: 'Top view of an L-shaped outdoor kitchen with a built-in grill, as drawn in the Kitchen Design Studio.',
+    quickStart: 'What are you planning?',
+    heroFigure3d: 'Illustration of an L-shaped outdoor kitchen, drawn by the Kitchen Design Studio from a sample design.',
+    build: {
+      eyebrow: 'How it works',
+      title: 'Four steps, from a line on your patio to your first cookout',
+      lead: 'Scroll to follow one sample kitchen from first line to finished drawing.',
+      figLabel: (n: number, name: string) => `${String(n).padStart(2, '0')} · ${name}`,
+      steps: [
+        { name: 'Lines', title: 'Imagine it', body: 'Pick the layout closest to your patio and trace the space your kitchen can use. No account needed.' },
+        { name: 'Design', title: 'Design it', body: 'Place the grill, refrigeration and storage, choose finishes and watch an itemized estimate take shape.' },
+        { name: 'Render', title: 'Build it', body: 'An SKD consultant confirms every measurement on site. Gas, electrical and structural details are reviewed by a professional before construction.' },
+        { name: 'Finished', title: 'Enjoy it', body: 'Cook, host and spend the evening outside, in a kitchen built for your space.' },
+      ],
+      cta: 'Start my design',
+      progress: 'Progress',
+    },
+    projectsLead: 'Recent kitchens built by SKD in South Florida.',
+    projectsCaption: (place: string | undefined, date: string | undefined) => [place, date].filter(Boolean).join(' · '),
+    projectsPhotoNote: 'Real SKD projects. Photos lightly retouched for the web (crop, colour and sharpness only).',
+    layoutsShort: 'Or start from a layout',
+    safetyNote: 'Every design is checked against appliance specifications. Gas, electrical and structural details are always reviewed by a professional before construction.',
     stagesTitle: 'From idea to your first cookout',
     stagesLead: 'One team and one place to follow your project, in three stages.',
     stages: {
@@ -64,6 +86,7 @@ export const en = {
     closingTitle: 'Ready to see what fits your space?',
     closingBody: 'Start designing online, or book a visit and let our team measure and advise on site.',
   },
+  studio: studioEn,
   placeholder: {
     comingSoon: 'This section is being built.',
     backHome: 'Back to home',
